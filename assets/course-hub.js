@@ -194,7 +194,7 @@
         <h3>${escapeHtml(lesson.title)}</h3>
         <p>${escapeHtml(lesson.description)}</p>
         <div class="lesson-card-footer">
-          <span>${lesson.workshopHref ? '<strong>Oficina</strong> · comparação · exportação · estreia' : '<strong>4 blocos</strong> · conceito · atividade · evidência'}</span>
+          <span>${lesson.workshopHref ? `<strong>Oficina</strong> · ${escapeHtml(lesson.workshopSummary || 'comparação · exportação · estreia')}` : '<strong>4 blocos</strong> · conceito · atividade · evidência'}</span>
           <span class="lesson-card-arrow" aria-hidden="true">→</span>
         </div>
       </a>`).join('');

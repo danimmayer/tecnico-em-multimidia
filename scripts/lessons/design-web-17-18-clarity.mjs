@@ -2,7 +2,9 @@
 // oficiais permanecem no planejamento central e não são redefinidos aqui.
 export const lessonPatches = {
   '17': {
-    description: 'Transformar uma das três versões iniciais escolhidas na Aula 16 e sua Página de informações em wireframes: desenhos da tela com espaços e tamanhos, para testar a ordem do conteúdo antes de usar cor e acabamento.',
+    description: 'Desenhe duas telas de computador, teste o caminho com um visitante e revise a estrutura com base no que ele fez.',
+    workshopHref: 'modelos/design-web/aula-17/index.html',
+    workshopSummary: 'duas telas · teste · revisão',
     schedule: [
       {
         horario: '19:00 - 19:45',

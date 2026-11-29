@@ -602,7 +602,7 @@ window.SENAI_COURSES = {
       {
         "num": "17",
         "title": "Wireframes de Interfaces",
-        "description": "Transformar uma das três versões iniciais escolhidas na Aula 16 e sua Página de informações em wireframes: desenhos da tela com espaços e tamanhos, para testar a ordem do conteúdo antes de usar cor e acabamento.",
+        "description": "Desenhe duas telas de computador, teste o caminho com um visitante e revise a estrutura com base no que ele fez.",
         "objectives": [
           "Desenvolvimento do Projeto: wireframes."
         ],
@@ -633,7 +633,9 @@ window.SENAI_COURSES = {
         "methodology": "Oficina de continuidade da Aula 16: escolher uma das três versões iniciais e desenvolver somente essa versão escolhida, junto da Página de informações. Demonstrações curtas mostram a convenção; estudantes constroem, testam uma tarefa e revisam com base no que o visitante fez. O docente observa, pergunta e devolve feedback por critério, sem aprovação automática.",
         "resources": "Projetor, computador com navegador ou papel A4, régua, caneta e os esboços salvos da Aula 16. Alternativa sem internet: papel, post-its e molduras impressas de computador. Casos fictícios; não usar dados pessoais.",
         "observation": "Conteúdo, teste e evidência previstos até 22:00, com intervalo de 19:45 a 20:05. Das 22:00 às 22:30: consolidação opcional do trabalho concluído, sem conteúdo, requisito, nota, entrega ou evidência avaliativa nova. A execução, a aprendizagem observada, a frequência e registros institucionais dependem do docente.",
-        "continuity": "Reserva antes das 22h: ciclos autônomos e graduais de até 90 minutos. Ciclo 1 (30 min): alternar os papéis de autor e visitante e testar outra tarefa no mesmo par de telas; conferir se a pessoa encontra início, botão e Página de informações sem ajuda. Ciclo 2 (30 min): comparar duas ordens possíveis dos mesmos blocos, marcar qual deixa a tarefa mais clara e explicar a decisão. Ciclo 3 (30 min): repetir o teste com outra pessoa ou variar a tarefa, mantendo as mesmas duas telas. Sem dupla: escrever a tarefa em um papel, afastar-se do wireframe e seguir o caminho como visitante; depois registrar somente a própria decisão de revisão. Sem internet: usar papel, post-its e molduras. Cada ciclo termina em uma marcação visível no wireframe ou numa anotação curta, sem criar uma entrega adicional obrigatória."
+        "continuity": "Reserva antes das 22h: ciclos autônomos e graduais de até 90 minutos. Ciclo 1 (30 min): alternar os papéis de autor e visitante e testar outra tarefa no mesmo par de telas; conferir se a pessoa encontra início, botão e Página de informações sem ajuda. Ciclo 2 (30 min): comparar duas ordens possíveis dos mesmos blocos, marcar qual deixa a tarefa mais clara e explicar a decisão. Ciclo 3 (30 min): repetir o teste com outra pessoa ou variar a tarefa, mantendo as mesmas duas telas. Sem dupla: escrever a tarefa em um papel, afastar-se do wireframe e seguir o caminho como visitante; depois registrar somente a própria decisão de revisão. Sem internet: usar papel, post-its e molduras. Cada ciclo termina em uma marcação visível no wireframe ou numa anotação curta, sem criar uma entrega adicional obrigatória.",
+        "workshopHref": "modelos/design-web/aula-17/index.html",
+        "workshopSummary": "duas telas · teste · revisão"
       },
       {
         "num": "18",
