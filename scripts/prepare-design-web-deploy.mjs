@@ -9,7 +9,7 @@ fs.mkdirSync(target,{recursive:true});
 for(const entry of fs.readdirSync(path.join(root,'modelos/design-web'),{withFileTypes:true})){
  if(!entry.isDirectory()||!/^aula-\d+$/.test(entry.name))continue;
  const source=path.join(root,'modelos/design-web',entry.name),dest=path.join(target,entry.name);
- if(entry.name==='aula-16'){
+ if(['aula-16','aula-17'].includes(entry.name)){
   fs.rmSync(dest,{recursive:true,force:true});
   fs.mkdirSync(dest,{recursive:true});
   fs.copyFileSync(path.join(source,'index.html'),path.join(dest,'index.html'));
