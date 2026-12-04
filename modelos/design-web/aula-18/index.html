@@ -40,6 +40,8 @@ main{max-width:1200px;padding:clamp(1rem,3vw,2.1rem) 0;width:calc(100% - 2rem);m
 .lead{font-size:clamp(1rem,2vw,1.21rem);color:var(--muted);max-width:43rem}
 .section-head{margin:0 0 clamp(1rem,2vw,1.6rem)}
 .toolbar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.round-return .note{margin:0;font-weight:650}
+#project-round-return{margin:.8rem 0}
 .button{
   border:1px solid transparent;border-radius:8px;padding:.67rem 1rem;min-height:44px;
   display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
@@ -253,6 +255,10 @@ footer p{margin:.1rem 0}
     <div class="start-under">
       <section id="projeto" aria-labelledby="project-title">
         <h3 id="project-title" tabindex="-1">Comece pelo seu projeto</h3>
+        <div id="project-round-return" class="toolbar round-return" hidden>
+          <p id="project-round-progress" class="note" data-round-progress></p>
+          <button class="button secondary compact" type="button" data-go="desafio" aria-describedby="project-round-progress">Voltar ao quebra-cabeça</button>
+        </div>
         <p>Use os dois wireframes da Aula 17. Para experimentar agora, abra o exemplo do festival.</p>
         <div class="toolbar">
           <button class="button" id="open-example" type="button">Abrir exemplo</button>
@@ -331,7 +337,10 @@ footer p{margin:.1rem 0}
           <button type="button" data-page="home" aria-pressed="true">Página inicial</button>
           <button type="button" data-page="info" aria-pressed="false">Página de informações</button>
         </div>
-        <button class="button secondary compact" type="button" data-go="desafio">Voltar ao quebra-cabeça</button>
+        <div class="toolbar round-return">
+          <p id="editor-round-progress" class="note" data-round-progress hidden></p>
+          <button class="button secondary compact" type="button" data-go="desafio" aria-describedby="editor-round-progress">Voltar ao quebra-cabeça</button>
+        </div>
       </div>
       <div class="edit-grid">
         <div class="card" id="edit-preview">
@@ -639,6 +648,7 @@ function activate(destination, focus = true) {
     else button.removeAttribute('aria-current');
   }
   visiting = false;
+  if (stage === 'inicio' || stage === 'projeto' || stage === 'editar') renderRoundProgress();
   if (stage === 'desafio') renderPuzzle();
   if (stage === 'editar') renderEditor();
   if (stage === 'testar') renderTest();
@@ -654,8 +664,9 @@ function activate(destination, focus = true) {
 }
 
 function go(destination) {
-  if (location.hash !== '#' + destination) history.pushState(null,'','#' + destination);
-  activate(destination);
+  const target = stage === 'desafio' && destination === 'projeto' && project ? 'editar' : destination;
+  if (location.hash !== '#' + target) history.pushState(null,'','#' + target);
+  activate(target);
 }
 
 for (const control of all('[data-go]')) control.addEventListener('click', () => go(control.dataset.go));
@@ -709,7 +720,7 @@ function shuffle(sequence) {
 function makeRound(previous) {
   const possible = rounds.map((_, index) => index).filter(index => index !== previous);
   const variant = possible[Math.floor(Math.random() * possible.length)];
-  return {variant, left:shuffle(rounds[variant]), right:shuffle(rounds[variant]), links:{}, complete:false};
+  return {variant, left:shuffle(rounds[variant]), right:shuffle(rounds[variant]), links:{}, checked:false};
 }
 
 function restoredRound(source) {
@@ -723,16 +734,48 @@ function restoredRound(source) {
     const peer = source.links?.[id];
     if (ids.includes(peer) && !Object.values(links).includes(peer)) links[id] = peer;
   }
-  const complete = source.complete === true && ids.every(id => links[id] === id);
-  return {variant:source.variant,left:source.left,right:source.right,links,complete};
+  const checked = Object.keys(links).length === ids.length &&
+    (source.checked === true || (source.complete === true && ids.every(id => links[id] === id)));
+  return {variant:source.variant,left:source.left,right:source.right,links,checked};
 }
 
-let puzzle = restoredRound(readLocal(puzzleKey)) || makeRound();
+const savedRound = restoredRound(readLocal(puzzleKey));
+let puzzle = savedRound || makeRound();
+if (!savedRound) saveRound();
 let selected = null;
 let drag = null;
 let ignorePointerClickUntil = 0;
 let historyOfLinks = [];
 let ports = {left:{},right:{}};
+
+function correctLinks() {
+  return puzzle.left.filter(id => puzzle.links[id] === id).length;
+}
+
+function roundComplete() {
+  return puzzle.checked && correctLinks() === puzzle.left.length;
+}
+
+function saveRound() {
+  writeLocal(puzzleKey,{...puzzle,complete:roundComplete()});
+}
+
+function roundProgress() {
+  const linked = Object.keys(puzzle.links).length;
+  if (puzzle.checked) return correctLinks() + ' de ' + puzzle.left.length + ' panes resolvidas.';
+  if (linked) return linked + ' de ' + puzzle.left.length + ' ligações feitas.';
+  return '';
+}
+
+function renderRoundProgress() {
+  const progress = roundProgress();
+  $('project-round-return').hidden = !progress;
+  const state = roundComplete() ? 'Rodada concluída. ' : 'Rodada em andamento. ';
+  for (const summary of all('[data-round-progress]')) {
+    summary.hidden = !progress;
+    summary.textContent = progress ? state + progress : '';
+  }
+}
 
 function puzzleCard(id, index, side) {
   const problem = side === 'left';
@@ -771,19 +814,19 @@ function renderPuzzle() {
       ports[side][id] = card;
     });
   }
-  $('puzzle-status').textContent = puzzle.complete ? '5 de 5 panes resolvidas.' : initialPuzzleMessage;
-  writeLocal(puzzleKey,puzzle);
+  $('puzzle-status').textContent = roundProgress() || initialPuzzleMessage;
   updatePuzzle();
 }
 
 function updatePuzzle() {
+  const complete = roundComplete();
   for (const [side,buttons] of Object.entries(ports)) {
     for (const [id,button] of Object.entries(buttons)) {
       const source = side === 'left' ? id : Object.keys(puzzle.links).find(key => puzzle.links[key] === id);
       const linked = !!puzzle.links[source];
       const active = selected?.side === side && selected?.id === id;
       button.dataset.linked = String(linked);
-      button.dataset.verdict = puzzle.complete ? 'ok' : '';
+      button.dataset.verdict = complete ? 'ok' : '';
       button.setAttribute('aria-pressed',String(active));
       const connection = side === 'left' ? letters[puzzle.right.indexOf(puzzle.links[id])] :
         (source ? String(puzzle.left.indexOf(source) + 1) : '');
@@ -794,8 +837,8 @@ function updatePuzzle() {
     }
   }
   $('undo-wire').disabled = historyOfLinks.length === 0;
-  $('next-round').hidden = !puzzle.complete;
-  $('puzzle-result').hidden = !puzzle.complete;
+  $('next-round').hidden = !complete;
+  $('puzzle-result').hidden = !complete;
   drawWires();
 }
 
@@ -835,9 +878,9 @@ function linkPair(left,right) {
   historyOfLinks.push({...puzzle.links});
   for (const key of Object.keys(puzzle.links)) if (puzzle.links[key] === right) delete puzzle.links[key];
   puzzle.links[left] = right;
-  puzzle.complete = false;
+  puzzle.checked = false;
   $('puzzle-status').textContent = 'Tela ' + (puzzle.left.indexOf(left) + 1) + ' ligada ao conserto ' + letters[puzzle.right.indexOf(right)] + '.';
-  writeLocal(puzzleKey,puzzle);
+  saveRound();
   updatePuzzle();
 }
 
@@ -889,27 +932,27 @@ $('check-wires').addEventListener('click', () => {
     $('puzzle-status').textContent = 'Ligue as cinco telas antes de conferir. Conectadas: ' + count + ' de 5.';
     return;
   }
-  const correct = puzzle.left.filter(id => puzzle.links[id] === id).length;
-  puzzle.complete = correct === puzzle.left.length;
-  $('puzzle-status').textContent = correct + ' de 5 panes resolvidas. ' +
-    (puzzle.complete ? 'Circuito completo.' : 'Releia o que acontece em cada tela e troque as ligações necessárias.');
-  writeLocal(puzzleKey,puzzle);
+  puzzle.checked = true;
+  $('puzzle-status').textContent = roundProgress() + ' ' +
+    (roundComplete() ? 'Circuito completo.' : 'Releia o que acontece em cada tela e troque as ligações necessárias.');
+  saveRound();
   updatePuzzle();
 });
 $('undo-wire').addEventListener('click', () => {
   const before = historyOfLinks.pop();
   if (!before) return;
   puzzle.links = before;
-  puzzle.complete = false;
+  puzzle.checked = false;
   selected = null;
   $('puzzle-status').textContent = 'Última ligação desfeita.';
-  writeLocal(puzzleKey,puzzle);
+  saveRound();
   updatePuzzle();
 });
 $('next-round').addEventListener('click', () => {
   puzzle = makeRound(puzzle.variant);
   historyOfLinks = [];
   selected = null;
+  saveRound();
   renderPuzzle();
   ports.left[puzzle.left[0]].focus();
 });
