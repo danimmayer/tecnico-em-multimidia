@@ -1,0 +1,1300 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#211738">
+<title>Wireframes responsivos · Design Web 18</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  color-scheme:light;
+  --ink:#201733;--muted:#61566b;--brand:#532cb1;--brand-dark:#3e1d90;
+  --paper:#f6f3ec;--white:#fffefa;--line:#d9d0dd;--lime:#dfff76;
+  --dark:#211738;--panel:#2b2043;--glow:#c8abff;
+  --body:"Avenir Next","Segoe UI",Calibri,sans-serif;--code:"SFMono-Regular",Consolas,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--body)}
+button,input,select,textarea{font:inherit}
+button,select,label.upload,summary{cursor:pointer}
+button{color:inherit}
+button:disabled{cursor:default;opacity:.48}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #7751e5;outline-offset:4px}
+a{color:var(--brand)}
+p{margin:.45em 0 1em}
+h1,h2,h3,h4{line-height:1.06;margin:0;font-weight:800;letter-spacing:-.04em}
+h1{font-size:clamp(2.65rem,6.6vw,6.25rem)}
+h2{font-size:clamp(2.05rem,4.6vw,4.4rem)}
+h3{font-size:clamp(1.28rem,2.3vw,1.75rem)}
+h4{font-size:1.14rem;letter-spacing:-.015em}
+small{font-size:.83rem}
+header.site{background:var(--dark);color:var(--white);padding:0 max(1rem,calc((100% - 1200px)/2));min-height:70px;display:flex;align-items:center;gap:.75rem;justify-content:space-between}
+.home-link{display:inline-flex;align-items:center;gap:.7rem;color:inherit;text-decoration:none;font-weight:780;white-space:nowrap}
+.mark{width:32px;height:29px;display:grid;place-items:center;border:2px solid var(--lime);border-radius:5px;color:var(--lime);font:800 .8rem var(--code);transform:rotate(-6deg)}
+header small{color:#e0d4ec;text-align:right}
+main{max-width:1200px;padding:clamp(1rem,3vw,2.1rem) 0;width:calc(100% - 2rem);margin:auto}
+.eyebrow{font:700 .76rem/1.35 var(--code);letter-spacing:.09em;text-transform:uppercase;color:var(--brand);margin:0 0 .65rem}
+.eyebrow + p{margin-top:0}
+.lead{font-size:clamp(1rem,2vw,1.21rem);color:var(--muted);max-width:43rem}
+.section-head{margin:0 0 clamp(1rem,2vw,1.6rem)}
+.toolbar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.button{
+  border:1px solid transparent;border-radius:8px;padding:.67rem 1rem;min-height:44px;
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  font-weight:750;text-decoration:none;text-align:center;line-height:1.25;
+  background:var(--brand);color:white;
+}
+.button:hover{background:var(--brand-dark)}
+.secondary,.ghost{background:transparent;color:var(--brand);border-color:var(--line)}
+.secondary:hover,.ghost:hover{background:#eee5ff}
+button.compact{font-size:.9rem;padding:.51rem .7rem}
+.file-field{display:grid;gap:.35rem;margin-top:.8rem}
+.file-field input{max-width:100%}
+.start-alert{font-size:.89rem;color:var(--brand);font-weight:700;margin:.6rem 0 0}
+.note{font-size:.94rem;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.07fr .93fr;overflow:hidden;background:var(--white);border:1px solid var(--line);border-radius:18px}
+.hero-copy{padding:clamp(1.25rem,4.6vw,4.3rem);align-self:center;position:relative}
+.hero h1 span{display:block;color:var(--brand)}
+.hero .lead{max-width:34ch;margin:1rem 0 1.45rem}
+.specimen{min-height:340px;position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;background:#dcd0fa;
+  background-image:linear-gradient(90deg,#9c83ce33 1px,transparent 1px),linear-gradient(#9c83ce33 1px,transparent 1px);background-size:24px 24px}
+.specimen-desktop,.specimen-phone{position:absolute;background:#fffefa;border:2px solid var(--ink);border-radius:11px;box-shadow:9px 10px 0 #32235538}
+.specimen-desktop{width:67%;top:20%;left:9%;height:63%;transform:rotate(-6deg);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:28px 1.4fr .7fr;gap:10px;padding:12px}
+.specimen-phone{width:31%;right:10%;top:33%;bottom:8%;transform:rotate(9deg);border-width:3px;display:grid;grid-template-rows:21px 1fr .45fr .7fr;gap:8px;padding:10px;background:#fbf9ff}
+.specimen div i{display:block;background:#ded0f9;border:1px solid #b9a4e6;border-radius:4px}
+.specimen div i:first-child{grid-column:1/-1;background:#ece7f7;border:0;border-bottom:1px solid #b9a4e6}
+.specimen-desktop i:nth-child(2),.specimen-phone i:nth-child(4){background:#ede9f5;border:1px dashed #b9a4e6}
+.specimen div i:nth-child(3){background:var(--lime);border-color:#a8c74b}
+.specimen-desktop i:last-child{grid-column:1/-1}
+.device-caption{position:absolute;border:1px solid var(--ink);font:700 clamp(.62rem,1vw,.77rem) var(--code);background:var(--lime);padding:.35rem .6rem;border-radius:4px;box-shadow:3px 3px var(--ink)}
+.device-caption:first-of-type{top:10%;left:8%;transform:rotate(-6deg)}
+.device-caption:last-of-type{bottom:8%;right:5%;transform:rotate(9deg)}
+.start-under{display:grid;grid-template-columns:1fr 1fr;gap:1.15rem;margin:1.25rem 0}
+.start-under section,.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:clamp(1rem,2.1vw,1.4rem)}
+.start-under p:last-child,.card p:last-child{margin-bottom:0}
+details{margin:1rem 0;color:var(--muted)}
+summary{font-weight:750;color:var(--brand)}
+details > :last-child{margin-bottom:0}
+.puzzle{background:var(--dark);color:#fffefa;border-radius:16px;padding:clamp(.7rem,3vw,2.1rem);position:relative}
+.puzzle .eyebrow{color:var(--lime)}
+.puzzle .section-head{display:flex;gap:.8rem;justify-content:space-between;align-items:flex-start}
+.puzzle .lead{color:#e2d8ee;margin:.6rem 0 0}
+.puzzle .button{background:var(--lime);color:#211738}
+.puzzle .button:hover{background:#f0ffb8}
+.puzzle .secondary{background:transparent;color:#fffefa;border-color:#8b789f}
+.puzzle .secondary:hover{background:#35264c}
+.puzzle [role=status]{color:#e9ddf5;margin:.65rem 0 0;min-height:1.5rem}
+.puzzle [role=status] strong{color:var(--lime)}
+.board{
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  column-gap:clamp(1.6rem,11.5vw,9.5rem);padding-top:.5rem;isolation:isolate;
+  background:radial-gradient(ellipse at center,#3a2954,transparent 57%);
+}
+.wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+.column{display:grid;grid-template-rows:min-content repeat(5,minmax(76px,auto));gap:.58rem;align-content:start}
+@supports (grid-template-rows:subgrid){
+  .board{grid-template-rows:auto repeat(5,minmax(76px,auto));row-gap:.58rem}
+  .column{grid-row:1/span 6;grid-template-rows:subgrid;row-gap:inherit;align-content:stretch}
+  .column:first-child{grid-column:1}
+  .column:nth-child(2){grid-column:2}
+}
+.column-heading{font:700 .75rem/1.25 var(--code);text-transform:uppercase;letter-spacing:.06em;color:#e5d6f2;margin:0 0 .4rem}
+.wire-card{--cord:var(--glow);position:relative;display:flex;align-items:center;gap:.59rem;text-align:left;
+  width:100%;min-width:0;min-height:76px;padding:.58rem .76rem;border-radius:8px;border:1px solid #735f90;color:#fffefa;background:#2d2145;
+  z-index:1;font-size:clamp(.82rem,1.36vw,1.03rem);line-height:1.31;
+}
+.wire-card:hover{background:#3e2d58}
+.wire-card:focus-visible{outline-color:var(--lime)}
+.wire-card[aria-pressed=true]{border-color:var(--cord);box-shadow:0 0 0 1px var(--cord) inset}
+.wire-card[data-linked=true] .jack{background:var(--cord);border-color:var(--cord)}
+.wire-card[data-verdict=ok]{border-color:#dfff76}
+.wire-card[data-verdict=retry]{border-style:dashed;border-color:#f9b5aa}
+.wire-card .jack{width:13px;height:13px;border:2px solid #d6c1ee;position:absolute;background:var(--dark);border-radius:50%;top:50%;transform:translateY(-50%);z-index:3;pointer-events:none}
+.symptom .jack{right:-7px}
+.repair .jack{left:-7px}
+.card-label{width:1.6rem;height:1.6rem;flex:0 0 auto;display:grid;place-items:center;border:1px solid #8c76a8;
+  border-radius:4px;color:var(--lime);font:700 .85rem/1 var(--code)}
+.problem-title{display:block;font-weight:780;margin-bottom:.16rem}
+.puzzle-mini{
+  display:grid;place-items:center;min-width:57px;width:57px;height:40px;overflow:hidden;background:#f9f5ff;
+  border-radius:3px;color:#2f2042;border:1px solid #c1b1db;font:850 .46rem/1.17 var(--code);position:relative;text-align:left;
+}
+.puzzle-mini span{white-space:pre;display:block;padding:3px}
+.puzzle-mini[data-mini=overflow] span{transform:translateX(9px)}
+.puzzle-mini[data-mini=priority] span{border-top:12px solid #a891c9}
+.puzzle-mini[data-mini=contrast] span{color:#afa6bb}
+.puzzle-mini[data-mini=sticky] span{padding-bottom:8px;border-bottom:11px solid #7750b2}
+.puzzle-mini[data-mini=map]{background:repeating-linear-gradient(140deg,#f9f5ff,#f9f5ff 5px,#e3d7f5 5px,#e3d7f5 12px)}
+.puzzle-mini[data-mini=targets] span{text-decoration:underline;font-size:.37rem}
+.puzzle-foot{display:flex;justify-content:space-between;align-items:start;flex-wrap:wrap;gap:.7rem;margin-top:1rem}
+.consertos{background:#31254b;color:#f1e8fa;border:1px solid #735f90;border-radius:8px;padding:.75rem 1rem;margin-top:1rem}
+.consertos strong{color:var(--lime)}
+.rail{display:flex;flex-wrap:wrap;gap:.38rem;border-bottom:1px solid var(--line);padding:0 0 .65rem;margin:0 0 1.1rem}
+.rail button,.segmented button{border:1px solid transparent;background:none;padding:.55rem .72rem;min-height:44px;border-radius:7px;font-weight:720}
+.rail [aria-current=step],.segmented [aria-pressed=true]{background:#ece4fd;color:var(--brand-dark);border-color:#bfa9ed}
+.rail button:hover,.segmented button:hover{background:#ece4fd}
+.seg-line{display:flex;justify-content:space-between;align-items:center;gap:.55rem;flex-wrap:wrap}
+.segmented{display:flex;gap:.3rem;flex-wrap:wrap}
+.edit-grid{display:grid;grid-template-columns:minmax(0,1.19fr) minmax(235px,.81fr);align-items:start;gap:clamp(.75rem,2vw,1.25rem)}
+#edit-preview .comparison{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.84fr);gap:.6rem;align-items:start}
+#edit-preview{position:sticky;top:.6rem}
+figure{margin:0;min-width:0}
+figcaption{font:700 .75rem var(--code);margin:0 0 .5rem;color:var(--muted)}
+.wireframe{--wf-line:#d5cce4;border:2px solid #2e2341;border-radius:9px;background:#f7f3ff;min-width:0;overflow:hidden;text-align:left}
+.phone{border:3px solid #2e2341;border-radius:15px;padding:0;max-width:360px;margin:auto;background:#fff}
+.wire-head{background:#ece4fd;border-bottom:1px solid var(--wf-line);padding:.4rem .6rem;font-weight:800;font-size:.84rem;
+  display:flex;justify-content:space-between;align-items:center;gap:.28rem;min-height:44px;flex-wrap:wrap;overflow-wrap:anywhere}
+.screen-scroll{height:355px;overflow:auto;overscroll-behavior:contain}
+.fold{margin:.36rem 0 0;text-align:center;font-size:.76rem;color:var(--muted)}
+#save-preview .comparison-page + .comparison-page{margin-top:1rem}
+.comparison-page h3{margin-bottom:.7rem}
+.comparison-row{display:grid;grid-template-columns:1.08fr .92fr;gap:.65rem}
+.wire-menu{margin:0;color:var(--ink)}
+.wire-menu summary{min-height:38px;display:flex;align-items:center;padding:.3rem .52rem;background:#f5eeff;border:1px solid #9b80d1;border-radius:5px}
+.wire-menu[open] .real-nav{padding-top:.42rem}
+.block[href]{color:inherit;text-decoration:underline}
+.wire-body{display:grid;gap:.48rem;padding:.56rem;align-content:start;overflow-wrap:anywhere}
+.wire-body[data-layout=columns],.wire-body[data-layout=band]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wire-body[data-layout=band] .block:first-child{grid-column:1/-1}
+.block{display:grid;align-content:center;min-width:0;min-height:47px;white-space:pre-wrap;padding:.48rem .55rem;border:1px solid var(--wf-line);background:#fffefa;border-radius:5px;font-size:.86rem;line-height:1.36}
+.block[data-kind=title]{font-weight:800;font-size:1.06rem}
+.block[data-kind=visual]{min-height:95px;background:repeating-linear-gradient(-45deg,#f6f0ff,#f6f0ff 7px,#f0e7fd 7px,#f0e7fd 14px);border-style:dashed}
+.block[data-kind=action]{background:#dfff76;font-weight:820;border-color:#a7bc64}
+.block[data-kind=list]{min-height:80px}
+.block[data-emphasis=true]{outline:2px solid #9875df;outline-offset:-2px}
+button.block{width:100%;text-align:left;cursor:pointer}
+button.block:hover{background:#edffa9}
+.fake-nav,.real-nav{display:flex;gap:.35rem;flex-wrap:wrap;font-size:.78rem;align-items:center}
+.real-nav button,.fake-nav span{padding:.45rem .55rem;min-height:38px;border:1px solid #9b80d1;background:#f5eeff;border-radius:5px;color:#3d2371;font-size:.83rem}
+.real-nav button:hover{background:#ded0fa}
+.real-nav button[aria-current=page]{font-weight:800;box-shadow:inset 0 0 0 1px #604098}
+.controls{display:grid;gap:1.1rem}
+.block-list{list-style:none;margin:.7rem 0 0;padding:0;display:grid;gap:.45rem}
+.block-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.45rem;align-items:center;padding:.45rem .5rem;border:1px solid var(--line);border-radius:6px}
+.block-list .block-caption{min-width:0}
+.block-list p{margin:.13rem 0;color:var(--muted);white-space:pre-line;font-size:.88rem;overflow-wrap:anywhere}
+.move{display:flex;gap:.24rem}
+.move button{min-width:44px;min-height:44px;padding:0;line-height:1}
+.field,.field-inline{display:grid;gap:.33rem}
+.field-inline{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.field label{font-weight:740}
+textarea,input[type=text],select{border:1px solid #ac9fba;border-radius:6px;background:#fffefa;color:var(--ink);padding:.55rem .6rem;width:100%}
+textarea{min-height:75px;resize:vertical}
+.visit-grid,.save-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.85fr);gap:1rem;align-items:start}
+.visit-box{display:grid;gap:1rem}
+.task{border-left:5px solid var(--brand);background:#ede5fa;padding:.85rem 1rem;font-size:1.08rem;margin:.65rem 0 1rem;white-space:pre-wrap;overflow-wrap:anywhere}
+#visitor-mode{padding:.8rem;background:#e9def8;border-radius:12px}
+#visitor-mode .phone{max-width:370px}
+#visitor-mode .screen-scroll{height:402px}
+#record .field{margin:0 0 .8rem}
+#evidence-list{display:grid;gap:.6rem;margin:0 0 1rem;padding:0;line-height:1.3;list-style:none}
+#evidence-list li{border-left:3px solid #986be7;padding-left:.55rem}
+#evidence-list strong{display:block}
+.save-grid .button{margin:.3rem 0}
+.mission-clock{font:800 clamp(2rem,5vw,3.3rem) var(--code);color:var(--brand);margin:.4rem 0}
+.mission-number{font:700 .83rem var(--code);color:var(--brand)}
+footer{max-width:1200px;width:calc(100% - 2rem);margin:0 auto;padding:0 0 1.4rem;color:var(--muted);font-size:.83rem}
+footer p{margin:.1rem 0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (max-width:850px){
+  .hero{grid-template-columns:1fr .8fr}
+  .puzzle-mini{display:none}
+  .edit-grid{grid-template-columns:1fr}
+  #edit-preview{position:static}
+  #edit-preview .comparison{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+}
+@media (max-width:610px){
+  .hero,.start-under,.visit-grid,.save-grid{grid-template-columns:1fr}
+  .hero-copy{padding:1.4rem}
+  .specimen{min-height:200px}
+  main,footer{width:calc(100% - 1.1rem)}
+  .wire-card{gap:.33rem;padding:.43rem .35rem;display:block;min-height:88px}
+  .wire-card .card-label{float:left;width:1.25rem;height:1.25rem;margin:.03rem .31rem .09rem 0;font-size:.75rem}
+  .repair .card-label{float:none}
+  .wire-card{min-height:88px}
+  header.site{min-height:55px}
+  header small{font-size:.74rem}
+  .board{column-gap:1.4rem}
+  .wire-head{padding:.29rem}
+  .wire-body{padding:.32rem;gap:.32rem}
+  .block{padding:.32rem;font-size:.78rem}
+  .field-inline{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){
+ .button,.wire-card{transition:background-color 125ms,border-color 125ms}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="home-link" href="#inicio"><span class="mark" aria-hidden="true">18</span> Design Web</a>
+  <small id="draft-status" role="status">Oficina offline</small>
+</header>
+<main>
+  <section id="inicio" aria-labelledby="start-title">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Aula 18 · Festival Vira-Luz</p>
+        <h1 id="start-title" tabindex="-1">Wireframes <span>responsivos</span></h1>
+        <p class="lead">O site funciona no computador. No celular, o visitante precisa achar a mesma informação e seguir o caminho com o dedo.</p>
+        <div class="toolbar">
+          <button class="button" type="button" data-go="desafio">Jogar Pane no celular <span aria-hidden="true">↗</span></button>
+          <a class="button secondary" href="#projeto">Ir para o projeto</a>
+        </div>
+      </div>
+      <div class="specimen" aria-hidden="true">
+        <div class="specimen-desktop"><i></i><i></i><i></i><i></i></div>
+        <div class="specimen-phone"><i></i><i></i><i></i><i></i></div>
+        <span class="device-caption">Computador</span><span class="device-caption">Celular</span>
+      </div>
+    </div>
+    <div class="start-under">
+      <section id="projeto" aria-labelledby="project-title">
+        <h3 id="project-title" tabindex="-1">Comece pelo seu projeto</h3>
+        <p>Use os dois wireframes da Aula 17. Para experimentar agora, abra o exemplo do festival.</p>
+        <div class="toolbar">
+          <button class="button" id="open-example" type="button">Abrir exemplo</button>
+          <button class="button secondary" id="continue-work" type="button" hidden>Continuar rascunho</button>
+        </div>
+        <div class="file-field">
+          <label for="project-file">Ou abra o arquivo HTML ou JSON salvo na Aula 17 ou 18.</label>
+          <input id="project-file" type="file" accept=".html,.htm,.json,text/html,application/json">
+        </div>
+        <p id="start-alert" class="start-alert" role="status"></p>
+        <details>
+          <summary>Pedido do festival</summary>
+          <p>Quem está a caminho do Festival Vira-Luz consulta o site no celular. A pessoa precisa achar a programação e a entrada sem conhecer o local. Compare o seu projeto com a referência de computador e identifique o caminho que já existe.</p>
+        </details>
+      </section>
+      <section aria-labelledby="finish-title">
+        <h3 id="finish-title">O que guardar até 22h</h3>
+        <p>Quatro wireframes, um caminho que dá para testar e uma decisão com motivo de cada pessoa.</p>
+        <details>
+          <summary>Como conferir seu trabalho</summary>
+          <ul>
+            <li>Mostre o que vem primeiro no celular e por quê. No site de uma biblioteca, o horário antes da foto ajuda quem quer saber quando ela abre.</li>
+            <li>Leia o botão, toque e confira o destino. Se “Ver horário” abrir só um mapa, alguma coisa precisa mudar. Confira a volta ao início.</li>
+            <li>Anote o que o visitante tocou, procurou ou rolou. Diga o que você manteve ou mudou por causa disso.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Fazer no papel</summary>
+          <p>Desenhe duas molduras de computador e duas de celular. Copie os blocos nas molduras maiores e experimente outra ordem nas menores. Trace uma seta do botão até a tela que abre. Na visita, aponte a tela que corresponde ao toque da pessoa. Registre as decisões junto ao desenho.</p>
+        </details>
+      </section>
+    </div>
+  </section>
+  <section id="desafio" class="puzzle" aria-labelledby="puzzle-title" hidden>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Quebra-cabeça · Design Web</p>
+        <h2 id="puzzle-title" tabindex="-1">Pane no celular</h2>
+        <p class="lead">Ligue cada tela com problema ao conserto que resolve aquela pane. Arraste o cabo ou escolha uma carta de cada lado.</p>
+      </div>
+      <button class="button secondary compact" type="button" data-go="projeto">Projeto ↗</button>
+    </div>
+    <div class="board" id="board">
+      <div class="column" id="symptoms"><p class="column-heading">Telas com problema</p></div>
+      <div class="column" id="repairs"><p class="column-heading">Consertos possíveis</p></div>
+      <svg class="wires" id="wires" aria-hidden="true"></svg>
+    </div>
+    <div class="puzzle-foot">
+      <div class="toolbar">
+        <button class="button" id="check-wires" type="button">Conferir ligações</button>
+        <button class="button secondary" id="undo-wire" type="button">Desfazer última</button>
+      </div>
+      <button class="button secondary" id="next-round" type="button" hidden>Jogar outra rodada</button>
+    </div>
+    <p id="puzzle-status" role="status">Cada conserto recebe um cabo. Ajuste as ligações quantas vezes precisar.</p>
+    <div id="puzzle-result" class="consertos" hidden>
+      <strong>Circuito completo.</strong> Leia a pista de uma pane e explique por que o cabo faz sentido. Use o conserto em uma das suas telas.
+      <button class="button compact" type="button" data-go="projeto">Levar para o projeto</button>
+    </div>
+  </section>
+  <div id="work" hidden>
+    <nav class="rail" aria-label="Etapas da oficina">
+      <button type="button" data-go="editar">Reorganizar</button>
+      <button type="button" data-go="testar">Testar como visitante</button>
+      <button type="button" data-go="guardar">Guardar</button>
+      <button type="button" data-go="missoes">Missões extras</button>
+    </nav>
+    <section id="editar" aria-labelledby="edit-title" hidden>
+      <div class="section-head">
+        <p class="eyebrow">Festival Vira-Luz · Seu projeto</p>
+        <h2 id="edit-title" tabindex="-1">Reorganize para celular</h2>
+        <p class="lead">Na aba de cada página, mova os blocos e compare as duas larguras. Role dentro do celular para conferir o que o visitante precisa procurar.</p>
+      </div>
+      <div class="seg-line">
+        <div class="segmented" aria-label="Página para editar">
+          <button type="button" data-page="home" aria-pressed="true">Página inicial</button>
+          <button type="button" data-page="info" aria-pressed="false">Página de informações</button>
+        </div>
+        <button class="button secondary compact" type="button" data-go="desafio">Voltar ao quebra-cabeça</button>
+      </div>
+      <div class="edit-grid">
+        <div class="card" id="edit-preview">
+          <div class="comparison">
+            <figure><figcaption>Computador</figcaption><div id="desktop-preview"></div></figure>
+            <figure><figcaption>Celular</figcaption><div id="phone-preview"></div><p class="fold">Role dentro da moldura</p></figure>
+          </div>
+        </div>
+        <div class="card controls">
+          <div>
+            <h3>Ordem dos blocos</h3>
+            <p class="note">Use as setas para subir ou descer. Olhe o que aparece antes de rolar.</p>
+            <ol id="block-list" class="block-list"></ol>
+            <p id="order-status" class="sr-only" role="status"></p>
+          </div>
+          <div class="field-inline">
+            <div class="field"><label for="mobile-menu">Menu no celular</label><select id="mobile-menu" data-mobile="menu"><option value="links">Links visíveis</option><option value="button">Botão “Menu”</option></select></div>
+            <div class="field"><label for="mobile-highlight">Bloco em destaque</label><select id="mobile-highlight" data-mobile="emphasis"></select></div>
+          </div>
+          <div class="field">
+            <label for="mobile-action">Texto do botão no celular</label>
+            <input id="mobile-action" type="text" maxlength="55" data-mobile="action">
+            <p class="note">Teste se o texto diz o que acontece ao tocar.</p>
+          </div>
+          <div class="field"><label for="mobile-destination">Ao tocar, o botão abre</label><select id="mobile-destination" data-mobile="destination"></select></div>
+          <details>
+            <summary>Completar o texto da Aula 17</summary>
+            <p class="note">Use se o trabalho abriu com campos em branco. Esta edição aparece também na referência de computador.</p>
+            <div class="field"><label for="source-title">Título</label><input id="source-title" type="text" data-source="title" maxlength="75"></div>
+            <div class="field"><label for="source-info">Informação principal</label><textarea id="source-info" data-source="info" maxlength="250"></textarea></div>
+            <div class="field"><label for="source-action">Botão no computador</label><input id="source-action" type="text" data-source="action" maxlength="55"></div>
+          </details>
+          <button class="button" type="button" id="edit-next">Reorganizar a Página de informações</button>
+        </div>
+      </div>
+    </section>
+    <section id="testar" aria-labelledby="test-title" hidden>
+      <div class="section-head">
+        <p class="eyebrow">Festival Vira-Luz · Visita</p>
+        <h2 id="test-title" tabindex="-1">Passe o celular adiante</h2>
+        <p class="lead">Leia a tarefa para o visitante. Observe o primeiro toque e deixe a pessoa seguir o caminho. Depois, troquem de papel.</p>
+      </div>
+      <div class="visit-grid">
+        <div class="card visit-box">
+          <div>
+            <h3>Tarefa do visitante</h3>
+            <p id="visit-task" class="task"></p>
+            <details id="edit-task">
+              <summary>Ajustar a tarefa</summary>
+              <div class="field"><label for="custom-task">O que a pessoa precisa encontrar?</label><input type="text" id="custom-task" maxlength="220" data-project="task"></div>
+            </details>
+            <button class="button" id="start-visit" type="button">Abrir tela de visitante</button>
+          </div>
+          <div id="visitor-mode" hidden>
+            <div id="visitor-screen"></div>
+            <p id="visit-location" class="sr-only" role="status"></p>
+            <p class="note">Use os botões e o menu. Role dentro do celular se precisar.</p>
+            <button class="button secondary compact" id="stop-visit" type="button">Voltar ao registro</button>
+          </div>
+        </div>
+        <div id="record" class="card">
+          <h3>Registre o que aconteceu</h3>
+          <p class="note">Descreva uma ação visível. Exemplo: “rolou duas vezes até achar o horário”.</p>
+          <div class="field"><label for="observation">O que a pessoa fez ou disse?</label><textarea id="observation" maxlength="350" data-project="observation"></textarea></div>
+          <div class="field"><label for="first-reason">Pessoa 1 · O que você mudou ou manteve? Por quê?</label><textarea id="first-reason" maxlength="240" data-project="reasonOne"></textarea></div>
+          <div class="field"><label for="second-reason">Pessoa 2 · O que você mudou ou manteve? Por quê?</label><textarea id="second-reason" maxlength="240" data-project="reasonTwo"></textarea></div>
+          <details>
+            <summary>Se estiver fazendo sozinho</summary>
+            <p>Abra a tela de visitante e percorra a tarefa sem olhar o editor. Conte em “O que a pessoa fez ou disse?” o que aconteceu no seu próprio percurso. Registre sua decisão em Pessoa 1.</p>
+          </details>
+          <div class="toolbar"><button class="button secondary" type="button" data-go="editar">Voltar e revisar</button><button class="button" type="button" data-go="guardar">Conferir as quatro telas</button></div>
+        </div>
+      </div>
+    </section>
+    <section id="guardar" aria-labelledby="save-title" hidden>
+      <div class="section-head">
+        <p class="eyebrow">Festival Vira-Luz · Até 22h</p>
+        <h2 id="save-title" tabindex="-1">Guarde as quatro telas</h2>
+        <p class="lead">Confira página inicial e Página de informações nos dois tamanhos. O arquivo salvo abre offline e pode ser reaberto nesta oficina.</p>
+      </div>
+      <div class="save-grid">
+        <div id="save-preview" class="card"></div>
+        <div class="card">
+          <ul id="evidence-list"></ul>
+          <button class="button" id="download-work" type="button">Salvar meus wireframes</button>
+          <button class="button secondary" id="download-visit" type="button">Salvar visita navegável</button>
+          <p class="note">O segundo arquivo abre a visita em outro aparelho. Compartilhe o arquivo pelo canal combinado em aula.</p>
+          <p id="export-status" class="start-alert" role="status"></p>
+        </div>
+      </div>
+    </section>
+    <section id="missoes" aria-labelledby="missions-title" hidden>
+      <div class="section-head">
+        <p class="eyebrow">Prática extra · Até 22h</p>
+        <h2 id="missions-title" tabindex="-1">Missões de bancada</h2>
+        <p class="lead">Se já guardou as quatro telas, abra uma missão. Faça os três passos no tempo disponível e avance quando terminar cada um.</p>
+      </div>
+      <div class="card">
+        <div class="segmented" aria-label="Escolher missão">
+          <button type="button" data-mission="0" aria-pressed="true">Achou de primeira?</button>
+          <button type="button" data-mission="1" aria-pressed="false">Duas ordens</button>
+          <button type="button" data-mission="2" aria-pressed="false">Outro destino</button>
+        </div>
+        <p id="mission-step" class="mission-number"></p>
+        <h3 id="mission-title"></h3>
+        <p id="mission-description"></p>
+        <p id="mission-clock" class="mission-clock" aria-label="Tempo restante"></p>
+        <p id="mission-feedback" class="note" role="status"></p>
+        <div class="toolbar">
+          <button id="mission-timer" type="button" class="button secondary">Iniciar relógio</button>
+          <button id="mission-next" type="button" class="button">Avançar etapa</button>
+          <button type="button" class="button secondary" data-go="editar">Meu wireframe</button>
+        </div>
+      </div>
+      <p class="note">Das 22h às 22h30, reabra o trabalho concluído, refaça uma visita conhecida ou organize seus arquivos.</p>
+    </section>
+  </div>
+</main>
+<footer><p>Design Web · Técnico em Multimídia · Aula 18</p><p>Seus arquivos ficam neste aparelho.</p></footer>
+<script>
+'use strict';
+
+const $ = id => document.getElementById(id);
+const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+const pageNames = {home:'Página inicial', info:'Página de informações'};
+const pageIds = Object.keys(pageNames);
+const blocks = {title:'Título', info:'Informação principal', action:'Botão', list:'Lista', visual:'Imagem ou mapa', notice:'Aviso'};
+const limits = {title:75, info:250, action:55, list:240, visual:110, notice:135};
+const required = ['title', 'info', 'action'];
+const defaultTask = 'Descubra a que horas começa a oficina de cartazes e por onde você entra no festival.';
+const projectKey = 'senai-design-web-aula18-project-v1';
+const puzzleKey = 'senai-design-web-aula18-puzzle-v1';
+const projectStages = ['editar', 'testar', 'guardar', 'missoes'];
+
+let project = null;
+let page = 'home';
+let stage = 'inicio';
+let visitPage = 'home';
+let visiting = false;
+let savedLocally = false;
+
+function el(tag, className, content) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (content !== undefined) node.textContent = content;
+  return node;
+}
+
+function readLocal(key) {
+  try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
+}
+
+function writeLocal(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch { return false; }
+}
+
+function textValue(value, limit) {
+  return typeof value === 'string' ? value.slice(0, limit) : '';
+}
+
+function validOrder(order) {
+  return Array.isArray(order) && order.length <= Object.keys(blocks).length &&
+    order.every(kind => typeof kind === 'string' && Object.hasOwn(blocks,kind)) &&
+    new Set(order).size === order.length && required.every(kind => order.includes(kind));
+}
+
+function asDesktop(source) {
+  if (!validOrder(source?.order)) throw new Error('Ordem de blocos inválida.');
+  const detail = Object.fromEntries(Object.entries(limits).map(([kind,limit]) => [kind,textValue(source[kind],limit)]));
+  detail.order = [...source.order];
+  detail.layout = ['stack','columns','band'].includes(source.layout) ? source.layout : 'stack';
+  detail.emphasis = detail.order.includes(source.emphasis) ? source.emphasis : '';
+  detail.media = ['mapa','instalacao','cartazes','palco'].includes(source.media) ||
+    (typeof source.media === 'string' && source.media.length <= 220000 && /^data:image\/jpeg;base64,[a-z0-9+/]+={0,2}$/i.test(source.media)) ? source.media : '';
+  detail.framing = ['natural','banner','square'].includes(source.framing) ? source.framing : 'natural';
+  return detail;
+}
+
+function destinations(id, order) {
+  const other = id === 'home' ? 'info' : 'home';
+  const items = [[other, pageNames[other]], ...order
+    .filter(kind => ['info','list','visual','notice'].includes(kind))
+    .map(kind => ['block:' + kind, blocks[kind] + ' nesta página'])];
+  return Object.fromEntries(items);
+}
+
+function asMobile(id, source, desktop) {
+  const order = validOrder(source?.order) && source.order.length === desktop.order.length &&
+    source.order.every(kind => desktop.order.includes(kind)) ? [...source.order] : [...desktop.order];
+  return {
+    order, emphasis: order.includes(source?.emphasis) ? source.emphasis : '',
+    menu: source?.menu === 'button' ? 'button' : 'links',
+    action: typeof source?.action === 'string' ? textValue(source.action, 55) : desktop.action,
+    destination: Object.hasOwn(destinations(id,order),source?.destination) ?
+      source.destination : id === 'home' ? 'info' : 'home'
+  };
+}
+
+function readProject(source) {
+  if (!source || source.version !== 1) throw new Error('Versão inválida.');
+  if (source.lesson === 18 && !source.desktop) throw new Error('Projeto incompleto.');
+  const from18 = source.lesson === 18;
+  const pages = from18 ? source.desktop : source.pages;
+  const desktop = Object.fromEntries(pageIds.map(id => [id, asDesktop(pages?.[id])]));
+  const mobile = Object.fromEntries(pageIds.map(id => [id, asMobile(id,from18 ? source.mobile?.[id] : {},desktop[id])]));
+  const sourceTitle = source.origin === 'Caso do festival' ? 'Festival Vira-Luz' : desktop.home.title;
+  return {
+    lesson:18, version:1, desktop, mobile, task:textValue(source.task,220) || defaultTask,
+    title:textValue(from18 ? source.title : sourceTitle,80) || 'Seu projeto',
+    observation:from18 ? textValue(source.observation,350) : '',
+    reasonOne:from18 ? textValue(source.reasonOne,240) : '',
+    reasonTwo:from18 ? textValue(source.reasonTwo,240) : ''
+  };
+}
+
+function example() {
+  return readProject({
+    version:1, lesson:18, title:'Festival Vira-Luz', task:defaultTask,
+    desktop:{
+      home:{order:['title','visual','notice','info','action'],layout:'band',emphasis:'visual',
+        title:'Festival Vira-Luz',visual:'Cartaz do festival',notice:'Traga sua garrafa de água',
+        info:'Sábado, das 17h às 21h · Praça da Estação · Entrada gratuita',action:'Saiba mais'},
+      info:{order:['title','visual','info','list','action'],layout:'band',emphasis:'',
+        title:'Programação e entrada',visual:'Mapa da Praça da Estação', info:'Entre pela lateral, na Rua Cedro. Tudo gratuito.',
+        list:'17h · Exposição de luz\n18h · Oficina de cartazes\n19h · Música',action:'Voltar ao início'}
+    }
+  });
+}
+
+function extractProject(text) {
+  const trimmed = text.trim();
+  if (!trimmed.startsWith('<')) return readProject(JSON.parse(trimmed));
+  const pattern = /<script type="application\/json" id="aula-(?:17|18)-projeto">([\s\S]*?)<\/script>/i;
+  const data = trimmed.match(pattern);
+  if (!data) throw new Error('Arquivo sem dados de edição.');
+  return readProject(JSON.parse(data[1]));
+}
+
+function saveDraft() {
+  savedLocally = writeLocal(projectKey, project);
+  $('draft-status').textContent = savedLocally ? 'Rascunho neste navegador' : 'Use Salvar para guardar';
+  $('continue-work').hidden = !project;
+}
+
+function openWork(next) {
+  project = next;
+  page = 'home';
+  $('start-alert').textContent = '';
+  saveDraft();
+  go('editar');
+}
+
+const storedProject = readLocal(projectKey);
+if (storedProject) {
+  try { project = readProject(storedProject); saveDraft(); } catch { /* An obsolete draft can be replaced by an import. */ }
+}
+
+$('open-example').addEventListener('click', () => {
+  if (project) {
+    $('start-alert').textContent = 'Continue o rascunho ou salve uma cópia antes de começar de novo.';
+    $('start-alert').append(document.createTextNode(' '));
+    const replace = el('button','button secondary compact','Começar com outro exemplo');
+    replace.type = 'button';
+    replace.addEventListener('click', () => openWork(example()));
+    $('start-alert').append(replace);
+    return;
+  }
+  openWork(example());
+});
+$('continue-work').addEventListener('click', () => go('editar'));
+$('project-file').addEventListener('change', async event => {
+  const input = event.currentTarget;
+  const file = input.files[0];
+  if (!file) return;
+  try {
+    if (file.size > 4_000_000) throw new Error('Arquivo grande.');
+    const next = extractProject(await file.text());
+    if (!project) {
+      openWork(next);
+      return;
+    }
+    $('start-alert').textContent = 'Arquivo pronto. Ao abrir, ele passa a ocupar o rascunho deste navegador.';
+    $('start-alert').append(document.createTextNode(' '));
+    const replace = el('button','button secondary compact','Abrir este arquivo');
+    replace.type = 'button';
+    replace.addEventListener('click', () => openWork(next));
+    $('start-alert').append(replace);
+  } catch {
+    $('start-alert').textContent = 'Escolha o HTML do trabalho ou o rascunho JSON exportado pela Aula 17 ou 18.';
+  } finally { input.value = ''; }
+});
+
+function activate(destination, focus = true) {
+  const editing = project && projectStages.includes(destination);
+  stage = editing || ['inicio','desafio','projeto'].includes(destination) ? destination : 'projeto';
+  $('inicio').hidden = stage !== 'inicio' && stage !== 'projeto';
+  $('desafio').hidden = stage !== 'desafio';
+  $('work').hidden = !editing;
+  for (const id of projectStages) $(id).hidden = stage !== id;
+  for (const button of all('.rail button')) {
+    if (button.dataset.go === stage) button.setAttribute('aria-current','step');
+    else button.removeAttribute('aria-current');
+  }
+  visiting = false;
+  if (stage === 'desafio') renderPuzzle();
+  if (stage === 'editar') renderEditor();
+  if (stage === 'testar') renderTest();
+  if (stage === 'guardar') renderSave();
+  if (stage === 'missoes') renderMission();
+  if (focus) {
+    const headings = {inicio:'start-title', projeto:'project-title', desafio:'puzzle-title',
+      editar:'edit-title', testar:'test-title', guardar:'save-title', missoes:'missions-title'};
+    window.scrollTo(0,0);
+    $(headings[stage]).focus({preventScroll:stage !== 'projeto'});
+    if (stage === 'projeto') $('projeto').scrollIntoView({block:'center'});
+  }
+}
+
+function go(destination) {
+  if (location.hash !== '#' + destination) history.pushState(null,'','#' + destination);
+  activate(destination);
+}
+
+for (const control of all('[data-go]')) control.addEventListener('click', () => go(control.dataset.go));
+window.addEventListener('hashchange', () => activate(location.hash.slice(1) || 'inicio'));
+
+const incidents = {
+  overflow:{title:'Metade do botão sumiu', symptom:'A coluna da direita fica fora da tela. Ao rolar para o lado, aparece só parte de “Programação”.',
+    mini:'│Agenda  │Progra…', repair:'Empilhe as duas colunas na largura da tela e deixe cada bloco usar o espaço disponível.'},
+  priority:{title:'O horário ficou enterrado', symptom:'Antes de rolar, só dá para ver uma imagem grande. A primeira tarefa é descobrir a hora.',
+    mini:'[ CARTAZ ]\nHorário  ↓', repair:'Traga o horário para antes do cartaz. Mantenha a imagem mais abaixo para quem quiser ver.'},
+  targets:{title:'O dedo acerta o vizinho', symptom:'“Mapa” e “Agenda” cabem na tela, mas a pessoa toca em Mapa quando tenta tocar em Agenda.',
+    mini:'Mapa Agenda', repair:'Aumente a área de cada toque e deixe espaço entre os dois controles.'},
+  menu:{title:'O atalho desapareceu', symptom:'No computador há cinco links no cabeçalho. No celular, três destinos deixam de aparecer.',
+    mini:'INÍCIO    …\n? ? ?', repair:'Coloque todos os destinos em um botão “Menu” que abre e fecha a lista.'},
+  labels:{title:'Dois botões com a mesma promessa', symptom:'“Saiba mais” abre a agenda em um bloco. Ao lado, o mesmo rótulo abre o mapa.',
+    mini:'[ Saiba + ]\n[ Saiba + ]', repair:'Dê um nome específico a cada ação. Use “Ver programação” e “Ver entrada”.'},
+  back:{title:'Chegou lá e ficou preso', symptom:'O botão abre a Página de informações. Nessa página, falta um caminho visível para voltar.',
+    mini:'Início → Mapa\n        …?', repair:'Inclua uma volta identificável para a Página inicial no cabeçalho ou no conteúdo.'},
+  contrast:{title:'A hora quase some', symptom:'O horário está no lugar certo. Em ambiente claro, o texto cinza quase se confunde com o fundo.',
+    mini:'18h / oficina', repair:'Escureça o texto ou ajuste o fundo para a informação ganhar contraste.'},
+  map:{title:'O endereço só existe na imagem', symptom:'Ao ampliar o mapa, os pixels borram. O nome da rua fica impossível de copiar ou pesquisar.',
+    mini:'✕ rua…', repair:'Escreva a rua e a indicação da entrada em texto junto ao mapa.'},
+  sticky:{title:'O rodapé tapa a decisão', symptom:'O aviso fixado embaixo cobre o botão, inclusive quando a pessoa rola até o fim.',
+    mini:'[ botão ]', repair:'Tire o aviso da posição fixa ou reserve espaço para que ele nunca cubra o último controle.'},
+  order:{title:'O foco pula etapas', symptom:'O desenho parece estar em ordem, mas ao usar Tab o botão de saída recebe foco antes dos dados da tarefa.',
+    mini:'Tab → ① ③ ②', repair:'Faça a ordem do teclado seguir a sequência de leitura e da tarefa.'}
+};
+const rounds = [
+  ['overflow','priority','targets','labels','back'],
+  ['overflow','priority','menu','map','sticky'],
+  ['overflow','targets','menu','contrast','order'],
+  ['priority','labels','back','map','order'],
+  ['targets','menu','labels','contrast','sticky'],
+  ['overflow','back','contrast','map','sticky'],
+  ['priority','targets','menu','labels','order']
+];
+const cords = ['#dcfd76','#faab83','#cbb0ff','#8be1e8','#ffb5de'];
+const letters = 'ABCDE';
+const initialPuzzleMessage = 'Cada conserto recebe um cabo. Ajuste as ligações quantas vezes precisar.';
+const board = $('board');
+
+function shuffle(sequence) {
+  const result = [...sequence];
+  for (let index = result.length - 1; index > 0; index -= 1) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [result[index], result[other]] = [result[other], result[index]];
+  }
+  return result;
+}
+
+function makeRound(previous) {
+  const possible = rounds.map((_, index) => index).filter(index => index !== previous);
+  const variant = possible[Math.floor(Math.random() * possible.length)];
+  return {variant, left:shuffle(rounds[variant]), right:shuffle(rounds[variant]), links:{}, complete:false};
+}
+
+function restoredRound(source) {
+  if (!Number.isInteger(source?.variant)) return null;
+  const ids = rounds[source.variant];
+  if (!Array.isArray(ids) || !['left','right'].every(side =>
+    Array.isArray(source[side]) && source[side].length === ids.length &&
+    new Set(source[side]).size === ids.length && source[side].every(id => ids.includes(id)))) return null;
+  const links = {};
+  for (const id of ids) {
+    const peer = source.links?.[id];
+    if (ids.includes(peer) && !Object.values(links).includes(peer)) links[id] = peer;
+  }
+  const complete = source.complete === true && ids.every(id => links[id] === id);
+  return {variant:source.variant,left:source.left,right:source.right,links,complete};
+}
+
+let puzzle = restoredRound(readLocal(puzzleKey)) || makeRound();
+let selected = null;
+let drag = null;
+let ignorePointerClickUntil = 0;
+let historyOfLinks = [];
+let ports = {left:{},right:{}};
+
+function puzzleCard(id, index, side) {
+  const problem = side === 'left';
+  const card = el('button','wire-card ' + (problem ? 'symptom' : 'repair'));
+  card.type = 'button';
+  card.dataset.id = id;
+  card.dataset.side = side;
+  const indexLabel = problem ? String(index + 1) : letters[index];
+  card.append(el('span','card-label',indexLabel));
+  const incident = incidents[id];
+  if (problem) {
+    const mini = el('span','puzzle-mini');
+    mini.dataset.mini = id;
+    mini.setAttribute('aria-hidden','true');
+    mini.append(el('span','',incident.mini));
+    const words = el('span');
+    words.append(el('span','problem-title',incident.title), document.createTextNode(incident.symptom));
+    card.append(mini, words);
+  } else card.append(el('span','',incident.repair));
+  const jack = el('span','jack');
+  jack.setAttribute('aria-hidden','true');
+  card.append(jack);
+  card.setAttribute('aria-pressed','false');
+  card.style.touchAction = 'pan-y';
+  return card;
+}
+
+function renderPuzzle() {
+  const mapping = {left:$('symptoms'), right:$('repairs')};
+  ports = {left:{},right:{}};
+  for (const [side,column] of Object.entries(mapping)) {
+    column.replaceChildren(column.firstElementChild);
+    puzzle[side].forEach((id,index) => {
+      const card = puzzleCard(id,index,side);
+      column.append(card);
+      ports[side][id] = card;
+    });
+  }
+  $('puzzle-status').textContent = puzzle.complete ? '5 de 5 panes resolvidas.' : initialPuzzleMessage;
+  writeLocal(puzzleKey,puzzle);
+  updatePuzzle();
+}
+
+function updatePuzzle() {
+  for (const [side,buttons] of Object.entries(ports)) {
+    for (const [id,button] of Object.entries(buttons)) {
+      const source = side === 'left' ? id : Object.keys(puzzle.links).find(key => puzzle.links[key] === id);
+      const linked = !!puzzle.links[source];
+      const active = selected?.side === side && selected?.id === id;
+      button.dataset.linked = String(linked);
+      button.dataset.verdict = puzzle.complete ? 'ok' : '';
+      button.setAttribute('aria-pressed',String(active));
+      const connection = side === 'left' ? letters[puzzle.right.indexOf(puzzle.links[id])] :
+        (source ? String(puzzle.left.indexOf(source) + 1) : '');
+      const label = (side === 'left' ? 'Tela ' + (puzzle.left.indexOf(id) + 1) + '. ' + incidents[id].title + '. ' + incidents[id].symptom :
+        'Conserto ' + letters[puzzle.right.indexOf(id)] + '. ' + incidents[id].repair);
+      button.setAttribute('aria-label',linked ? label + ' Ligação atual: ' + connection + '.' : label);
+      button.style.setProperty('--cord', cords[puzzle.left.indexOf(source)] || '#c8abff');
+    }
+  }
+  $('undo-wire').disabled = historyOfLinks.length === 0;
+  $('next-round').hidden = !puzzle.complete;
+  $('puzzle-result').hidden = !puzzle.complete;
+  drawWires();
+}
+
+function jackPoint(button, rect) {
+  const jack = button.lastElementChild.getBoundingClientRect();
+  return [jack.left + jack.width / 2 - rect.left,jack.top + jack.height / 2 - rect.top];
+}
+
+function drawWires() {
+  const svg = $('wires');
+  svg.replaceChildren();
+  if ($('desafio').hidden) return;
+  const area = board.getBoundingClientRect();
+  const draw = (from, to, color, loose) => {
+    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    const bow = Math.max(10,(to[0] - from[0]) * .49);
+    path.setAttribute('d','M ' + from.join(' ') + ' C ' + [from[0]+bow,from[1],to[0]-bow,to[1],...to].join(' '));
+    path.setAttribute('fill','none');
+    path.setAttribute('stroke',color);
+    path.setAttribute('stroke-width',loose ? '3' : '4');
+    path.setAttribute('stroke-linecap','round');
+    if (loose) path.setAttribute('stroke-dasharray','6 5');
+    svg.append(path);
+  };
+  for (const [left,right] of Object.entries(puzzle.links)) {
+    draw(jackPoint(ports.left[left],area),jackPoint(ports.right[right],area),cords[puzzle.left.indexOf(left)],false);
+  }
+  if (drag?.active) draw(jackPoint(ports.left[drag.id],area),[drag.x-area.left,drag.y-area.top],cords[puzzle.left.indexOf(drag.id)],true);
+}
+
+function linkPair(left,right) {
+  selected = null;
+  if (puzzle.links[left] === right) {
+    updatePuzzle();
+    return;
+  }
+  historyOfLinks.push({...puzzle.links});
+  for (const key of Object.keys(puzzle.links)) if (puzzle.links[key] === right) delete puzzle.links[key];
+  puzzle.links[left] = right;
+  puzzle.complete = false;
+  $('puzzle-status').textContent = 'Tela ' + (puzzle.left.indexOf(left) + 1) + ' ligada ao conserto ' + letters[puzzle.right.indexOf(right)] + '.';
+  writeLocal(puzzleKey,puzzle);
+  updatePuzzle();
+}
+
+board.addEventListener('click', event => {
+  const card = event.target.closest('.wire-card');
+  if (!card || (event.detail > 0 && performance.now() < ignorePointerClickUntil)) return;
+  const {side,id} = card.dataset;
+  if (selected && selected.side !== side) {
+    const left = side === 'left' ? id : selected.id;
+    const right = side === 'right' ? id : selected.id;
+    linkPair(left,right);
+    return;
+  }
+  selected = selected?.id === id && selected?.side === side ? null : {id,side};
+  $('puzzle-status').textContent = selected
+    ? (side === 'left' ? 'Tela escolhida. Escolha um conserto.' : 'Conserto escolhido. Escolha uma tela.')
+    : initialPuzzleMessage;
+  updatePuzzle();
+});
+board.addEventListener('pointerdown', event => {
+  const card = event.target.closest('.symptom');
+  if (event.button !== 0 || !card) return;
+  drag = {id:card.dataset.id,pointer:event.pointerId,startX:event.clientX,startY:event.clientY,active:false};
+});
+window.addEventListener('pointermove', event => {
+  if (drag?.pointer !== event.pointerId) return;
+  drag.x = event.clientX;
+  drag.y = event.clientY;
+  drag.active ||= Math.hypot(drag.x-drag.startX,drag.y-drag.startY) > 8;
+  if (drag.active) drawWires();
+});
+function endDrag(event) {
+  if (drag?.pointer !== event.pointerId) return;
+  const {id,active} = drag;
+  drag = null;
+  if (!active) return;
+  ignorePointerClickUntil = performance.now() + 250;
+  const target = document.elementFromPoint(event.clientX,event.clientY)?.closest('.repair');
+  if (event.type === 'pointerup' && target) linkPair(id,target.dataset.id);
+  else drawWires();
+}
+window.addEventListener('pointerup',endDrag);
+window.addEventListener('pointercancel',endDrag);
+new ResizeObserver(drawWires).observe(board);
+
+$('check-wires').addEventListener('click', () => {
+  const count = Object.keys(puzzle.links).length;
+  if (count !== puzzle.left.length) {
+    $('puzzle-status').textContent = 'Ligue as cinco telas antes de conferir. Conectadas: ' + count + ' de 5.';
+    return;
+  }
+  const correct = puzzle.left.filter(id => puzzle.links[id] === id).length;
+  puzzle.complete = correct === puzzle.left.length;
+  $('puzzle-status').textContent = correct + ' de 5 panes resolvidas. ' +
+    (puzzle.complete ? 'Circuito completo.' : 'Releia o que acontece em cada tela e troque as ligações necessárias.');
+  writeLocal(puzzleKey,puzzle);
+  updatePuzzle();
+});
+$('undo-wire').addEventListener('click', () => {
+  const before = historyOfLinks.pop();
+  if (!before) return;
+  puzzle.links = before;
+  puzzle.complete = false;
+  selected = null;
+  $('puzzle-status').textContent = 'Última ligação desfeita.';
+  writeLocal(puzzleKey,puzzle);
+  updatePuzzle();
+});
+$('next-round').addEventListener('click', () => {
+  puzzle = makeRound(puzzle.variant);
+  historyOfLinks = [];
+  selected = null;
+  renderPuzzle();
+  ports.left[puzzle.left[0]].focus();
+});
+
+const mediaLabels = {mapa:'Mapa da Praça da Estação', instalacao:'Instalação de luz', cartazes:'Oficina de cartazes', palco:'Palco musical'};
+
+function pageBlockText(kind,id,mode) {
+  const desktop = project.desktop[id];
+  if (kind === 'action' && mode === 'mobile') return project.mobile[id].action.trim() || 'Botão por nomear';
+  if (kind === 'visual') return desktop.visual.trim() || mediaLabels[desktop.media] || (desktop.media ? 'Imagem do seu wireframe' : 'Área de imagem');
+  return desktop[kind].trim() || (blocks[kind] + ' por definir');
+}
+
+function navigateControl(text,destination,navigation,className,options = {}) {
+  if (!navigation) return el('span',className,text);
+  const interactive = navigation.to;
+  const control = el(interactive ? 'button' : 'a',className,text);
+  if (interactive) {
+    control.type = 'button';
+    control.addEventListener('click', () => interactive(destination));
+  } else {
+    control.href = navigation.href(destination);
+  }
+  if (options.current) control.setAttribute('aria-current','page');
+  return control;
+}
+
+function renderWire(id,mode,navigation) {
+  const desktop = project.desktop[id];
+  const mobile = mode === 'mobile';
+  const choice = mobile ? project.mobile[id] : desktop;
+  const frame = el('div','wireframe' + (mobile ? ' phone' : ''));
+  const shell = mobile ? el('div','screen-scroll') : frame;
+  if (mobile) frame.append(shell);
+  const header = el('div','wire-head');
+  header.append(el('span','',project.title));
+  const menu = el('div',navigation ? 'real-nav' : 'fake-nav');
+  for (const key of pageIds) {
+    menu.append(navigateControl(key === 'home' ? 'Início' : 'Informações',key,navigation,'',{current:key === id}));
+  }
+  if (mobile && choice.menu === 'button') {
+    if (navigation) {
+      const open = el('details','wire-menu');
+      open.append(el('summary','','Menu'),menu);
+      header.append(open);
+    } else {
+      const mock = el('div','fake-nav');
+      mock.append(el('span','','Menu'));
+      header.append(mock);
+    }
+  } else header.append(menu);
+  const body = el('div','wire-body');
+  body.dataset.layout = mobile ? 'stack' : desktop.layout;
+  for (const kind of choice.order) {
+    const value = pageBlockText(kind,id,mode);
+    const node = kind === 'action' && navigation
+      ? navigateControl(value,choice.destination,navigation,'block')
+      : el('div','block',value);
+    node.dataset.kind = kind;
+    if (choice.emphasis === kind) node.dataset.emphasis = 'true';
+    if (navigation?.blockId) node.id = navigation.blockId(kind);
+    body.append(node);
+  }
+  shell.append(header,body);
+  return frame;
+}
+
+function renderPreviews() {
+  $('desktop-preview').replaceChildren(renderWire(page,'desktop'));
+  const preview = $('phone-preview');
+  const scroll = preview.querySelector('.screen-scroll')?.scrollTop || 0;
+  preview.replaceChildren(renderWire(page,'mobile'));
+  preview.firstElementChild.firstElementChild.scrollTop = scroll;
+}
+
+function moveBlock(kind,delta) {
+  const order = project.mobile[page].order;
+  const index = order.indexOf(kind);
+  const beside = index + delta;
+  if (beside < 0 || beside >= order.length) return;
+  [order[index],order[beside]] = [order[beside],order[index]];
+  saveDraft();
+  renderEditor();
+  $('order-status').textContent = blocks[kind] + ' agora está na posição ' + (beside + 1) + '.';
+  const row = all('#block-list li').find(item => item.dataset.kind === kind);
+  if (row) (row.querySelector('button[data-delta="' + delta + '"]:not(:disabled)') || row.querySelector('button:not(:disabled)'))?.focus();
+}
+
+function option(label,value) {
+  const item = el('option','',label);
+  item.value = value;
+  return item;
+}
+
+function renderEditor() {
+  for (const tab of all('[data-page]')) tab.setAttribute('aria-pressed',String(tab.dataset.page === page));
+  const mobile = project.mobile[page];
+  $('mobile-menu').value = mobile.menu;
+  $('mobile-action').value = mobile.action;
+  $('mobile-highlight').replaceChildren(option('Sem destaque',''),
+    ...mobile.order.map(kind => option(blocks[kind],kind)));
+  $('mobile-highlight').value = mobile.emphasis;
+  $('mobile-destination').replaceChildren(...Object.entries(destinations(page,mobile.order))
+    .map(([value,label]) => option(label,value)));
+  $('mobile-destination').value = mobile.destination;
+  for (const field of all('[data-source]')) field.value = project.desktop[page][field.dataset.source];
+  $('edit-next').textContent = page === 'home' ? 'Reorganizar a Página de informações' : 'Testar como visitante';
+  const rows = mobile.order.map((kind,index) => {
+    const row = el('li');
+    row.dataset.kind = kind;
+    const caption = el('div','block-caption');
+    caption.append(el('strong','',blocks[kind]),el('p','',pageBlockText(kind,page,'mobile')));
+    const actions = el('div','move');
+    for (const [delta,arrow,verb] of [[-1,'↑','Subir'],[1,'↓','Descer']]) {
+      const move = el('button','button secondary compact',arrow);
+      move.type = 'button';
+      move.dataset.delta = delta;
+      move.setAttribute('aria-label',verb + ' ' + blocks[kind].toLowerCase());
+      move.disabled = index + delta < 0 || index + delta >= mobile.order.length;
+      move.addEventListener('click', () => moveBlock(kind,delta));
+      actions.append(move);
+    }
+    row.append(caption,actions);
+    return row;
+  });
+  $('block-list').replaceChildren(...rows);
+  renderPreviews();
+}
+
+function selectPage(next) {
+  page = next;
+  $('phone-preview').replaceChildren();
+  renderEditor();
+  all('[data-page]').find(tab => tab.dataset.page === page)?.focus();
+}
+
+for (const tab of all('[data-page]')) tab.addEventListener('click', () => selectPage(tab.dataset.page));
+$('edit-next').addEventListener('click', () => page === 'home' ? selectPage('info') : go('testar'));
+for (const field of all('[data-mobile]')) {
+  field.addEventListener('input', () => {
+    const key = field.dataset.mobile;
+    project.mobile[page][key] = field.value;
+    if (key === 'action') document.querySelector('#block-list li[data-kind=action] p').textContent = pageBlockText('action',page,'mobile');
+    saveDraft();
+    renderPreviews();
+  });
+}
+for (const field of all('[data-source]')) {
+  field.addEventListener('input', () => {
+    const kind = field.dataset.source;
+    const desktop = project.desktop[page];
+    const mobile = project.mobile[page];
+    if (kind === 'action' && desktop.action === mobile.action) {
+      mobile.action = field.value;
+      $('mobile-action').value = mobile.action;
+    }
+    desktop[kind] = field.value;
+    document.querySelector('#block-list li[data-kind=' + kind + '] p').textContent = pageBlockText(kind,page,'mobile');
+    saveDraft();
+    renderPreviews();
+  });
+}
+
+function renderTest() {
+  $('visit-task').textContent = project.task.trim() || defaultTask;
+  for (const field of all('#testar [data-project]')) field.value = project[field.dataset.project];
+  $('visitor-mode').hidden = !visiting;
+  $('record').hidden = visiting;
+  $('edit-task').hidden = visiting;
+  $('start-visit').hidden = visiting;
+  if (visiting) renderVisitor();
+}
+function renderVisitor(focus = false) {
+  const navigation = {
+    to(destination) {
+      if (destination.startsWith('block:')) {
+        const target = $('visitor-' + destination.slice(6));
+        target.tabIndex = -1;
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:'nearest'});
+        return;
+      }
+      visitPage = destination;
+      renderVisitor(true);
+    },
+    blockId:kind => 'visitor-' + kind
+  };
+  const frame = renderWire(visitPage,'mobile',navigation);
+  $('visitor-screen').replaceChildren(frame);
+  $('visit-location').textContent = pageNames[visitPage] + ' aberta.';
+  if (focus) {
+    const header = frame.querySelector('.wire-head');
+    header.tabIndex = -1;
+    header.focus({preventScroll:true});
+  }
+}
+$('start-visit').addEventListener('click', () => {
+  visiting = true;
+  visitPage = 'home';
+  renderTest();
+  $('visitor-mode').scrollIntoView({block:'nearest'});
+  $('visitor-screen').firstElementChild.querySelector('.real-nav button, summary').focus({preventScroll:true});
+});
+$('stop-visit').addEventListener('click', () => {
+  visiting = false;
+  renderTest();
+  $('observation').focus();
+});
+for (const field of all('#testar [data-project]')) field.addEventListener('input', () => {
+  const key = field.dataset.project;
+  project[key] = field.value;
+  if (key === 'task') $('visit-task').textContent = field.value.trim() || defaultTask;
+  saveDraft();
+});
+
+function makeComparison(id) {
+  const article = el('section','comparison-page');
+  article.append(el('h3','',pageNames[id]));
+  const row = el('div','comparison-row');
+  for (const [mode,label] of [['desktop','Computador'],['mobile','Celular']]) {
+    const figure = el('figure');
+    figure.append(el('figcaption','',label),renderWire(id,mode));
+    row.append(figure);
+  }
+  article.append(row);
+  return article;
+}
+
+function evidenceRows() {
+  return [
+    ['Tarefa do visitante',project.task.trim() || defaultTask],
+    ['O que aconteceu na visita',project.observation.trim() || 'Por registrar'],
+    ['Decisão da pessoa 1',project.reasonOne.trim() || 'Por registrar'],
+    ['Decisão da pessoa 2',project.reasonTwo.trim() || 'Por registrar se estiver em dupla']
+  ];
+}
+
+function renderSave() {
+  $('save-preview').replaceChildren(...pageIds.map(makeComparison));
+  $('evidence-list').replaceChildren(...evidenceRows().map(([label,value]) => {
+    const item = el('li');
+    item.append(el('strong','',label),document.createTextNode(value));
+    return item;
+  }));
+  $('export-status').textContent = '';
+}
+
+function exportDoc(title) {
+  const doc = document.implementation.createHTMLDocument(title);
+  doc.documentElement.lang = 'pt-BR';
+  const charset = el('meta');
+  charset.setAttribute('charset','utf-8');
+  const viewport = el('meta');
+  viewport.name = 'viewport';
+  viewport.content = 'width=device-width,initial-scale=1';
+  const theme = document.querySelector('style').cloneNode(true);
+  const extra = el('style','',
+    'h1{font-size:clamp(2rem,6vw,3.5rem);margin:.45rem 0 1rem}.comparison-page{margin:1.5rem 0}'
+    + '.comparison-row{display:grid;grid-template-columns:1.12fr .88fr;gap:1rem;margin-top:.6rem}'
+    + '.comparison-page .screen-scroll{height:auto}.export-text{white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:1rem}'
+    + '.real-nav a,.block a{border-radius:4px;padding:.4rem;color:#3d2371;font-weight:800}.block[href]{color:inherit}'
+    + '#visita-info{display:none}body:has(#visita-info:target,#visita-info :target) #visita-info{display:block}'
+    + 'body:has(#visita-info:target,#visita-info :target) #visita-home{display:none}.wire-body :target{outline:3px solid #7751e5}'
+    + '.visit-doc .screen-scroll{height:min(410px,70vh)}.visit-doc .wire-head{position:relative}');
+  doc.head.prepend(charset,viewport,theme,extra);
+  return doc;
+}
+
+function download(doc,filename) {
+  const blob = new Blob(['<!doctype html>\n',doc.documentElement.outerHTML],{type:'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const anchor = el('a');
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  $('export-status').textContent = 'Arquivo preparado: ' + filename + '.';
+}
+
+$('download-work').addEventListener('click', () => {
+  const doc = exportDoc('Meu trabalho de wireframes · Aula 18');
+  const main = el('main');
+  main.append(el('p','eyebrow','Design Web · Aula 18'),el('h1','','Wireframes responsivos'));
+  main.append(...pageIds.map(makeComparison));
+  for (const [label,value] of evidenceRows()) main.append(el('h4','',label),el('p','export-text',value));
+  const data = el('script');
+  data.type = 'application/json';
+  data.id = 'aula-18-projeto';
+  data.textContent = JSON.stringify(project).replaceAll('<','\\u003c');
+  doc.body.append(main,data);
+  download(doc,'aula-18-wireframes.html');
+});
+
+$('download-visit').addEventListener('click', () => {
+  const doc = exportDoc('Visita ao protótipo · Aula 18');
+  const main = el('main','visit-doc');
+  main.append(el('p','eyebrow','Design Web · Visita'),el('h1','','Visite o protótipo'),el('p','task',project.task.trim() || defaultTask));
+  for (const id of pageIds) {
+    const section = el('section');
+    section.id = 'visita-' + id;
+    const navigation = {
+      href:destination => destination.startsWith('block:') ? '#bloco-' + id + '-' + destination.slice(6) : '#visita-' + destination,
+      blockId:kind => 'bloco-' + id + '-' + kind
+    };
+    section.append(renderWire(id,'mobile',navigation));
+    main.append(section);
+  }
+  doc.body.append(main);
+  download(doc,'aula-18-visita.html');
+});
+
+const missions = [
+  {title:'Achou de primeira?', steps:[
+    [8,'Prepare outra visita','Em Testar como visitante, escreva uma segunda tarefa. Peça uma informação diferente e confirme que ela está em uma das duas telas. Se for fazer só, escreva a tarefa no papel.'],
+    [12,'Troque de papel','Um colega tenta encontrar a resposta na tela de visitante. Quem observava passa a navegar. Se estiver só, feche o editor e percorra o caminho sem olhar a ordem dos blocos. Anote o primeiro toque.'],
+    [10,'Marque o achado','Compare o primeiro toque das duas visitas. Marque no papel um bloco que ajudou e um que desviou a atenção. Guarde a anotação para sua própria revisão.']
+  ]},
+  {title:'Duas ordens', steps:[
+    [8,'Escolha um bloco','Em Reorganizar, selecione uma das páginas e escolha um bloco secundário. Anote a posição atual para poder voltar a ela.'],
+    [12,'Mude e compare','Mova só esse bloco. Peça à outra pessoa que aponte o que vê antes da rolagem em cada ordem. Se estiver só, leia as duas ordens em voz alta com a tarefa à vista.'],
+    [10,'Escolha uma versão','Marque a ordem que deixa a ação mais fácil de encontrar e explique em uma frase. Antes de sair, escolha se quer voltar à posição anterior no rascunho.']
+  ]},
+  {title:'Outro destino', steps:[
+    [8,'Prepare o retorno','Em Testar como visitante, chegue à Página de informações. A tarefa é voltar ao início pelo cabeçalho do site. Faça o caminho com o editor fechado se estiver sozinho.'],
+    [12,'Mude o modo de navegação','Em Reorganizar, compare Links visíveis e Botão “Menu” na Página de informações. Abra a visita em cada modo. Observe o primeiro toque e conte quantos passos o cabeçalho exige para voltar.'],
+    [10,'Decida pelo percurso','Anote qual menu facilitou mais a volta e por quê. Confira que o caminho de ida ainda funciona e escolha o menu que prefere no rascunho.']
+  ]}
+];
+let missionId = 0;
+let missionStep = 0;
+let deadline = null;
+let expired = false;
+
+function missionTick() {
+  if (!deadline) return;
+  const seconds = Math.max(0,Math.ceil((deadline - Date.now()) / 1000));
+  $('mission-clock').textContent = String(Math.floor(seconds / 60)).padStart(2,'0') + ':' + String(seconds % 60).padStart(2,'0');
+  if (seconds > 0) return;
+  deadline = null;
+  expired = true;
+  $('mission-feedback').textContent = 'Tempo da etapa finalizado. Avance quando tiver um resultado.';
+  $('mission-timer').disabled = true;
+}
+
+function renderMission() {
+  const mission = missions[missionId];
+  const current = mission.steps[missionStep];
+  for (const tab of all('[data-mission]')) tab.setAttribute('aria-pressed',String(Number(tab.dataset.mission) === missionId));
+  $('mission-step').textContent = current ? 'Etapa ' + (missionStep + 1) + ' de ' + mission.steps.length : 'Missão concluída';
+  $('mission-title').textContent = current ? current[1] : mission.title;
+  $('mission-description').textContent = current ? current[2] : 'Escolha outra missão ou reabra o trabalho concluído.';
+  $('mission-clock').hidden = !current;
+  $('mission-clock').textContent = expired ? '00:00' : current ? String(current[0]).padStart(2,'0') + ':00' : '';
+  $('mission-feedback').textContent = expired ? 'Tempo da etapa finalizado. Avance quando tiver um resultado.' : '';
+  $('mission-timer').disabled = !current || !!deadline || expired;
+  $('mission-timer').hidden = !current;
+  $('mission-next').hidden = !current;
+  $('mission-next').textContent = missionStep === mission.steps.length - 1 ? 'Concluir missão' : 'Avançar etapa';
+  missionTick();
+}
+
+for (const tab of all('[data-mission]')) tab.addEventListener('click', () => {
+  const next = Number(tab.dataset.mission);
+  if (next === missionId && missionStep < missions[missionId].steps.length) return;
+  missionId = next;
+  missionStep = 0;
+  deadline = null;
+  expired = false;
+  renderMission();
+});
+$('mission-timer').addEventListener('click', () => {
+  deadline = Date.now() + missions[missionId].steps[missionStep][0] * 60000;
+  renderMission();
+});
+$('mission-next').addEventListener('click', () => {
+  missionStep += 1;
+  deadline = null;
+  expired = false;
+  renderMission();
+});
+setInterval(missionTick,400);
+
+activate(location.hash.slice(1) || 'inicio',Boolean(location.hash));
+</script>
+</body>
+</html>
