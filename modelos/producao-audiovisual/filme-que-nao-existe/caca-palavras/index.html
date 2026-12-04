@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caça-palavras · Produção Audiovisual</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      color: #17241f;
+      background: #f4f1e8;
+      --ink: #17241f;
+      --scene: #1c322a;
+      --accent: #c8ed80;
+      --paper: #fffdf5;
+      --line: #d4d8c7;
+      --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid #1a603e; outline-offset: 3px; }
+    .stage {
+      max-width: 1240px;
+      margin: auto;
+      padding: clamp(16px, 4vw, 48px);
+    }
+    .masthead {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(20px, 4vw, 42px);
+      color: var(--paper);
+      background: var(--scene);
+      border-radius: 8px 8px 0 0;
+    }
+    .masthead::after {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      height: 5px;
+      width: 100%;
+      content: "";
+      background: repeating-linear-gradient(90deg, var(--accent) 0 20px, transparent 20px 26px);
+    }
+    .back {
+      display: inline-block;
+      margin: 0 0 .9rem;
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: .22em;
+      font-size: .85rem;
+      font-weight: 650;
+    }
+    .back:focus-visible { outline-color: var(--accent); }
+    .subject {
+      margin: 0 0 .26rem;
+      font: 650 .74rem/1.4 var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      color: #c8d9cb;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.1rem, 7.2vw, 4.8rem);
+      font-weight: 900;
+      letter-spacing: -.078em;
+      line-height: .98;
+    }
+    .puzzle {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: clamp(16px, 3vw, 34px);
+      align-items: start;
+      padding: clamp(14px, 3vw, 32px);
+      border: 1px solid #ccd1bf;
+      border-top: 0;
+      border-radius: 0 0 8px 8px;
+      background: var(--paper);
+    }
+    .play, .matching { min-width: 0; }
+    .guide {
+      margin: 0 0 .75rem;
+      color: #405147;
+      font-size: .92rem;
+      line-height: 1.42;
+    }
+    .guide strong { color: var(--ink); }
+    .score {
+      display: flex;
+      justify-content: space-between;
+      gap: .5rem;
+      align-items: baseline;
+      margin-bottom: .55rem;
+    }
+    .score h2 { margin: 0; font-size: 1.05rem; }
+    .score output { font: 700 .83rem/1.25 var(--mono); color: #3b563f; }
+    .jump { display: none; }
+    .wiring {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(102px, 1fr) minmax(0, 2.25fr);
+      column-gap: clamp(30px, 4vw, 52px);
+      align-items: stretch;
+      row-gap: .35rem;
+    }
+    .wiring h3 { margin: 0; font: 750 .71rem/1.3 var(--mono); color: #52634f; }
+    .term-bank { display: grid; grid-template-rows: repeat(5, 1fr); gap: .4rem; min-width: 0; }
+    .terminal { min-width: 0; display: grid; align-items: center; }
+    .terminal[data-found="false"]::after {
+      content: "";
+      height: 28px;
+      border: 1px dashed #c9d1bf;
+      border-radius: 4px;
+    }
+    .bank-note { margin: .3rem 0; color: #506052; font-size: .82rem; }
+    .term-bank button {
+      position: relative;
+      min-height: 40px;
+      min-width: 0;
+      width: 100%;
+      padding: .4rem .25rem;
+      color: var(--ink);
+      border: 1px solid #c6cfb9;
+      border-radius: 4px;
+      background: #f0f2e6;
+      touch-action: none;
+      cursor: grab;
+      font-size: .78rem;
+      font-weight: 750;
+      overflow-wrap: anywhere;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .term-bank button[aria-pressed="true"] { background: var(--accent); border-color: #669047; }
+    .term-bank button:active { cursor: grabbing; }
+    .term-bank button::after, .question::before {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 10px;
+      height: 10px;
+      border: 2px solid var(--cord, #879a78);
+      border-radius: 50%;
+      background: var(--paper);
+      content: "";
+    }
+    .term-bank button::after { right: -6px; }
+    .question::before { left: -6px; }
+    .cords { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+    .questions { display: grid; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+    .question {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: .55rem .63rem;
+      border: 1px solid var(--line);
+      border-left: 4px solid #8b9e7d;
+      border-radius: 4px;
+      background: #f6f7ee;
+      color: var(--ink);
+      text-align: left;
+      font-size: .88rem;
+      line-height: 1.36;
+    }
+    .question:not(:disabled) { cursor: pointer; }
+    .question:not(:disabled):hover, .question:focus-visible { border-color: #53704d; }
+    .question[data-result="correct"] { background: #edf5df; border-left-color: #507d36; }
+    .question[data-result="incorrect"] { background: #fff2db; border-left-color: #a95a19; }
+    .answer { display: block; margin-top: .2rem; color: #425448; font-size: .81rem; font-weight: 700; }
+    .check {
+      min-height: 42px;
+      margin-top: .7rem;
+      padding: .55rem .85rem;
+      border: 1px solid var(--scene);
+      border-radius: 4px;
+      background: var(--scene);
+      color: var(--paper);
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .check:disabled { color: #566356; background: #eef0e7; border-color: var(--line); cursor: default; }
+    .keyboard { margin: .55rem 0 0; color: #506052; font-size: .8rem; line-height: 1.35; }
+    .letter-box {
+      padding: clamp(4px, 1.2vw, 12px);
+      border: 1px solid #344e3e;
+      border-radius: 5px;
+      background: var(--scene);
+    }
+    .board {
+      display: grid;
+      grid-template-rows: repeat(var(--side), minmax(0, 1fr));
+      gap: 1px;
+      aspect-ratio: 1;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    .letter-row { display: grid; grid-template-columns: repeat(var(--side), minmax(0, 1fr)); gap: 1px; }
+    .letter {
+      display: grid;
+      place-items: center;
+      min-width: 0;
+      min-height: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 2px;
+      background: #f4f5e9;
+      color: var(--ink);
+      cursor: crosshair;
+      font: 750 clamp(.58rem, 2.6vw, 1.03rem)/1 var(--mono);
+      -webkit-tap-highlight-color: transparent;
+    }
+    @media (hover: hover) {
+      .letter:hover { background: #e0ead6; }
+    }
+    .letter[data-found="true"] { background: var(--accent); color: #152a17; }
+    .letter[data-preview="true"] { background: #ffe19a; color: #332604; }
+    .letter:focus-visible {
+      position: relative;
+      z-index: 1;
+      outline: 2px solid #a84615;
+      outline-offset: -2px;
+    }
+    .feedback { margin: .65rem 0 0; min-height: 1.4em; color: #2d5137; font-size: .9rem; line-height: 1.35; }
+    .feedback.complete { font-weight: 800; }
+    noscript { display: block; padding: .8rem 0; }
+    @media (max-width: 880px) {
+      .puzzle { grid-template-columns: minmax(0, 1fr); }
+      .play { width: 100%; max-width: 600px; margin-inline: auto; }
+      .matching { border-top: 1px solid var(--line); padding-top: 1rem; }
+      .jump { display: inline-block; margin-top: .45rem; color: #255b35; font-size: .86rem; }
+    }
+    @media (max-width: 680px) {
+      .stage { padding: 8px; }
+      .puzzle { gap: 1rem; padding: 10px; }
+      .wiring { grid-template-columns: minmax(88px, 1fr) minmax(0, 2.15fr); }
+      .keyboard { display: none; }
+      .letter-box { padding: 5px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <header class="masthead">
+      <a class="back" href="../index.html">← Oficina de montagem</a>
+      <p class="subject">Produção audiovisual</p>
+      <h1>Caça-palavras</h1>
+    </header>
+    <section class="puzzle" aria-label="Caça-palavras">
+      <section class="play" aria-labelledby="board-heading">
+        <div class="score">
+          <h2 id="board-heading">1. Encontre os termos</h2>
+          <output id="score" aria-live="off">0 de 5</output>
+        </div>
+        <p class="guide" id="guide"><strong>Arraste ou toque nas duas pontas.</strong> As palavras podem se cruzar e aparecer em qualquer sentido.</p>
+        <div class="letter-box">
+          <div class="board" id="board" role="grid" aria-label="Grade de 18 linhas por 18 colunas" aria-describedby="guide"></div>
+        </div>
+        <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+        <p class="keyboard">No teclado, use as setas para mover e Enter para marcar as pontas.</p>
+        <a class="jump" href="#ligacoes">Ir para as perguntas ↓</a>
+        <noscript>Ative o JavaScript do navegador para jogar.</noscript>
+      </section>
+      <section class="matching" id="ligacoes" aria-labelledby="match-heading">
+        <div class="score">
+          <h2 id="match-heading">2. Ligue às perguntas</h2>
+          <output id="match-score" aria-live="off">0 de 5</output>
+        </div>
+        <p class="guide"><strong>Arraste um termo até a pergunta</strong> ou toque primeiro no termo e depois na pergunta. Para trocar de pergunta, puxe outra corda do mesmo termo.</p>
+        <p class="bank-note" id="bank-note">Os termos aparecem aqui quando você os encontra.</p>
+        <div class="wiring" id="wiring">
+          <h3 id="terms-heading">Termos encontrados</h3>
+          <h3>Perguntas</h3>
+          <div class="term-bank" id="term-bank" role="group" aria-labelledby="terms-heading"></div>
+          <ul class="questions" id="questions"></ul>
+          <canvas class="cords" id="cords" aria-hidden="true"></canvas>
+        </div>
+        <button class="check" id="check" type="button" disabled>Conferir ligações</button>
+        <p class="feedback" id="match-feedback" role="status"></p>
+      </section>
+    </section>
+  </main>
+  <script>
+    (() => {
+      "use strict";
+
+      const size = 18;
+      const lexicon = {
+        plano: ["Plano", "Você seleciona três segundos contínuos de uma gravação e os encaixa entre outras imagens. Como se chama esse trecho do vídeo?"],
+        montagem: ["Montagem", "Com as mesmas imagens, você troca a ordem dos trechos para mudar o sentido da história. Em que etapa toma essa decisão?"],
+        corte: ["Corte", "A imagem passa da porta para o relógio de uma vez, sem mesclar as duas. Que recurso fez essa troca direta?"],
+        ritmo: ["Ritmo", "Você reduz a duração dos trechos e a sequência passa a parecer mais rápida. Que característica mudou?"],
+        titulo: ["Título", "No início, o nome do filme aparece na tela. Que elemento você acrescentou à imagem?"],
+        trailer: ["Trailer", "Para divulgar um filme, você reúne algumas cenas em um vídeo curto que desperta curiosidade. Que tipo de vídeo é esse?"],
+        previa: ["Prévia", "Antes de salvar, você dá play no editor para ver se o texto está legível. Que tipo de conferência você fez?"],
+        exportacao: ["Exportação", "A edição está pronta e você precisa de um MP4 que abra fora do editor. Qual ação gera esse arquivo?"],
+        roteiro: ["Roteiro", "Antes de gravar, a equipe escreve a ordem das cenas, as ações e as falas. Que documento ela preparou?"],
+        enquadramento: ["Enquadramento", "Você reposiciona a câmera para mostrar só a mão e deixar o rosto fora da imagem. Que escolha mudou?"],
+        transicao: ["Transição", "A imagem do corredor se dissolve na imagem da porta. Que recurso faz essa passagem visual?"],
+        legenda: ["Legenda", "O público precisa ler na tela uma fala que não consegue ouvir. Que elemento você adiciona?"],
+        storyboard: ["Storyboard", "Antes de filmar, você desenha a sequência de cenas em quadrinhos para visualizar as imagens. Que material está criando?"],
+        tomada: ["Tomada", "A equipe grava a mesma ação três vezes, sempre do início ao fim. Como se chama cada tentativa?"],
+        continuidade: ["Continuidade", "De uma imagem para a próxima, o copo aparece de repente na outra mão. Que aspecto da sequência precisa de revisão?"],
+        ambiencia: ["Ambiência", "Mesmo com a rua fora do quadro, as buzinas ao fundo situam a cena. Como se chama o som do lugar?"],
+        trilha: ["Trilha", "Você coloca uma música discreta sob as imagens para criar suspense. Que elemento sonoro acrescentou?"],
+        resolucao: ["Resolução", "O vídeo passa de 1280 × 720 para 1920 × 1080 pixels. Qual especificação da imagem mudou?"],
+        iluminacao: ["Iluminação", "Você dirige uma luz lateral para destacar o rosto e manter o fundo escuro. O que ajustou na gravação?"],
+        efeito: ["Efeito", "Na edição, você aplica um desfoque para esconder o rosto de alguém. Que tipo de recurso aplicou?"],
+        captacao: ["Captação", "A equipe usa a câmera e o microfone para registrar imagem e som. Em que etapa ela está?"],
+        microcurta: ["Microcurta", "Você faz um filme de 40 segundos com uma história completa, da apresentação ao desfecho. Que formato usou?"],
+        renderizacao: ["Renderização", "O editor calcula os quadros do vídeo combinando textos e ajustes. Qual processamento está ocorrendo?"]
+      };
+      const sets = [
+        ["plano", "montagem", "corte", "ritmo", "titulo"],
+        ["trailer", "previa", "exportacao", "enquadramento", "roteiro"],
+        ["montagem", "transicao", "legenda", "storyboard", "tomada"],
+        ["continuidade", "plano", "ambiencia", "trilha", "resolucao"],
+        ["ritmo", "enquadramento", "iluminacao", "efeito", "captacao"],
+        ["microcurta", "trailer", "corte", "renderizacao", "previa"],
+        ["titulo", "roteiro", "continuidade", "transicao", "exportacao"]
+      ];
+      const alphabet = "AABCCDDEEEFGHIJLLMNNOOOPQRRSSSTTUVXZ";
+      const directions = [[0, 1], [0, -1], [1, 0], [-1, 0], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+
+      const pick = values => values[Math.floor(Math.random() * values.length)];
+
+      function shuffle(values) {
+        const ordered = [...values];
+        for (let i = ordered.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [ordered[i], ordered[j]] = [ordered[j], ordered[i]];
+        }
+        return ordered;
+      }
+
+      function path(start, step, length) {
+        const row = Math.floor(start / size);
+        const column = start % size;
+        const [dy, dx] = step;
+        const lastRow = row + dy * (length - 1);
+        const lastColumn = column + dx * (length - 1);
+        if (lastRow < 0 || lastRow >= size || lastColumn < 0 || lastColumn >= size) return [];
+        return Array.from({ length }, (_, k) => start + k * (dy * size + dx));
+      }
+
+      function pathsFor(word, step, letters, exact) {
+        const paths = [];
+        for (let start = 0; start < letters.length; start++) {
+          const cells = path(start, step, word.length);
+          if (cells.length && cells.every((cell, k) => letters[cell] === word[k] || (!exact && !letters[cell]))) {
+            paths.push(cells);
+          }
+        }
+        return paths;
+      }
+
+      function isReverse([dy, dx]) {
+        return dy < 0 || (dy === 0 && dx < 0);
+      }
+
+      function dimension([dy, dx]) {
+        if (dy === 0) return "horizontal";
+        if (dx === 0) return "vertical";
+        return dy === dx ? "diagonal-descendente" : "diagonal-ascendente";
+      }
+
+      function chooseDirections() {
+        const steps = ["horizontal", "vertical", "diagonal-descendente", "diagonal-ascendente"]
+          .map(type => pick(directions.filter(step => dimension(step) === type)));
+        const remaining = directions.filter(step => !steps.includes(step));
+        steps.push(pick(steps.some(isReverse) ? remaining : remaining.filter(isReverse)));
+        return shuffle(steps);
+      }
+
+      function addDecoys(letters, words) {
+        const decoys = words.flatMap(({ word }) => {
+          const innerLetters = Array.from({ length: word.length - 2 }, (_, i) => i + 1);
+          return shuffle(innerLetters).slice(0, 2).map(i => {
+            const replacement = pick([...alphabet].filter(letter => letter !== word[i]));
+            return word.slice(0, i) + replacement + word.slice(i + 1);
+          });
+        });
+        let placed = 0;
+        for (const decoy of shuffle(decoys)) {
+          for (const step of shuffle(directions)) {
+            const candidates = pathsFor(decoy, step, letters, false)
+              .filter(cells => cells.filter(cell => !letters[cell]).length >= 2);
+            if (!candidates.length) continue;
+            pick(candidates).forEach((cell, i) => { letters[cell] = decoy[i]; });
+            placed++;
+            break;
+          }
+        }
+        return placed;
+      }
+
+      function createPuzzle(keys = pick(sets)) {
+        const words = keys.map(key => {
+          const [label, question] = lexicon[key];
+          return { label, question, word: key.toUpperCase() };
+        });
+        for (let attempt = 0; attempt < 100; attempt++) {
+          const letters = Array(size * size).fill("");
+          const occupied = Array(letters.length).fill(null);
+          const steps = chooseDirections();
+          let hasCrossing = false;
+          const placed = [...words].sort((a, b) => b.word.length - a.word.length).every(({ word }, i) => {
+            const step = steps[i];
+            const axis = dimension(step);
+            const candidates = pathsFor(word, step, letters, false);
+            if (!candidates.length) return false;
+            const crossings = hasCrossing ? [] : candidates.filter(cells =>
+              cells.some(cell => occupied[cell] !== null && occupied[cell] !== axis)
+            );
+            const chosen = pick(crossings.length ? crossings : candidates);
+            hasCrossing ||= crossings.length > 0;
+            chosen.forEach((cell, k) => {
+              letters[cell] = word[k];
+              occupied[cell] ??= axis;
+            });
+            return true;
+          });
+          if (!placed || !hasCrossing || addDecoys(letters, words) < 8) continue;
+          const board = letters.map(letter => letter || pick(alphabet));
+          const entries = shuffle(words).map(entry => ({
+            ...entry,
+            paths: directions.flatMap(step => pathsFor(entry.word, step, board, true))
+          }));
+          if (entries.every(entry => entry.paths.length === 1)) {
+            return { board, entries: entries.map(({ paths, ...entry }) => ({ ...entry, cells: paths[0], found: false })) };
+          }
+        }
+        throw new Error("Não foi possível montar uma grade válida.");
+      }
+
+      const board = document.querySelector("#board");
+      board.style.setProperty("--side", size);
+      const feedback = document.querySelector("#feedback");
+      let puzzle;
+      try {
+        puzzle = createPuzzle();
+      } catch (error) {
+        feedback.textContent = "A grade não abriu. Atualize a página para tentar de novo.";
+        return;
+      }
+
+      const score = document.querySelector("#score");
+      const termBank = document.querySelector("#term-bank");
+      const bankNote = document.querySelector("#bank-note");
+      const questions = document.querySelector("#questions");
+      const matchScore = document.querySelector("#match-score");
+      const matchFeedback = document.querySelector("#match-feedback");
+      const check = document.querySelector("#check");
+      const wiring = document.querySelector("#wiring");
+      const canvas = document.querySelector("#cords");
+      const context = canvas.getContext("2d");
+      const cordColors = ["#a64d20", "#6754a3", "#087a71", "#9c3563", "#385ea9"];
+      const cells = [];
+      let focusIndex = 0;
+      let anchor = null;
+      let preview = [];
+      let drag = null;
+      let selectedTerm = null;
+      let wireDrag = null;
+      let suppressWireClick = false;
+
+      const termControls = shuffle(puzzle.entries).map((entry, i) => {
+        const slot = document.createElement("div");
+        slot.className = "terminal";
+        const button = document.createElement("button");
+        const color = cordColors[i];
+        button.type = "button";
+        button.textContent = entry.label;
+        button.style.setProperty("--cord", color);
+        button.addEventListener("click", () => {
+          selectedTerm = selectedTerm === entry ? null : entry;
+          updateMatches();
+          matchFeedback.textContent = selectedTerm
+            ? "Selecione a pergunta que " + entry.label + " responde."
+            : "Escolha um termo para ligar.";
+        });
+        slot.append(button);
+        termBank.append(slot);
+        return { entry, button, slot, color };
+      });
+
+      const matches = shuffle(puzzle.entries).map(entry => {
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        button.className = "question";
+        button.type = "button";
+        const answer = document.createElement("span");
+        answer.className = "answer";
+        button.append(entry.question, answer);
+        item.append(button);
+        questions.append(item);
+        const match = { entry, button, answer, assigned: null, result: "" };
+        button.addEventListener("click", () => linkTerm(match));
+        return match;
+      });
+
+      function drawCords() {
+        if (!context) return;
+        const { width, height, left, top } = canvas.getBoundingClientRect();
+        if (width < 1 || height < 1) return;
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        const pixelWidth = Math.round(width * ratio);
+        const pixelHeight = Math.round(height * ratio);
+        if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+        if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
+        context.setTransform(pixelWidth / width, 0, 0, pixelHeight / height, 0, 0);
+        context.clearRect(0, 0, width, height);
+        context.lineCap = "round";
+
+        function socket(button, side) {
+          const rect = button.getBoundingClientRect();
+          return { x: rect[side] - left, y: rect.top + rect.height / 2 - top };
+        }
+
+        function stroke(start, end, color, dashed) {
+          const bend = (end.x - start.x) * .68;
+          context.beginPath();
+          context.moveTo(start.x, start.y);
+          context.bezierCurveTo(start.x + bend, start.y, end.x - bend, end.y, end.x, end.y);
+          context.setLineDash([]);
+          context.lineWidth = 7;
+          context.strokeStyle = "#fffdf5";
+          context.stroke();
+          if (dashed) context.setLineDash([5, 5]);
+          context.lineWidth = 3;
+          context.strokeStyle = color;
+          context.stroke();
+        }
+
+        matches.forEach(match => {
+          const term = termControls.find(item => item.entry === match.assigned);
+          if (term) stroke(socket(term.button, "right"), socket(match.button, "left"), term.color, match.result === "incorrect");
+        });
+        if (wireDrag?.moved) {
+          const start = socket(wireDrag.term.button, "right");
+          const right = questions.getBoundingClientRect().left - left;
+          const end = wireDrag.target ? socket(wireDrag.target.button, "left") : {
+            x: Math.max(start.x, Math.min(right, wireDrag.x - left)),
+            y: Math.max(20, Math.min(height - 2, wireDrag.y - top))
+          };
+          stroke(start, end, wireDrag.term.color, true);
+        }
+      }
+
+      wiring.addEventListener("pointerdown", event => {
+        suppressWireClick = false;
+        if (!event.isPrimary || event.button !== 0) return;
+        const term = termControls.find(item => item.button === event.target);
+        if (!term) return;
+        wireDrag = { term, id: event.pointerId, x0: event.clientX, y0: event.clientY, moved: false };
+        term.button.setPointerCapture(event.pointerId);
+      });
+
+      function destination(event) {
+        const target = document.elementFromPoint(event.clientX, event.clientY)?.closest(".question");
+        return matches.find(match => match.button === target);
+      }
+
+      wiring.addEventListener("pointermove", event => {
+        if (!wireDrag || wireDrag.id !== event.pointerId) return;
+        wireDrag.x = event.clientX;
+        wireDrag.y = event.clientY;
+        wireDrag.moved ||= Math.hypot(wireDrag.x - wireDrag.x0, wireDrag.y - wireDrag.y0) > 6;
+        if (!wireDrag.moved) return;
+        wireDrag.target = destination(event);
+        drawCords();
+      });
+
+      wiring.addEventListener("pointerup", event => {
+        if (!wireDrag || wireDrag.id !== event.pointerId) return;
+        const current = wireDrag;
+        wireDrag = null;
+        if (!current.moved) return;
+        suppressWireClick = true;
+        const target = destination(event);
+        if (target) linkTerm(target, current.term.entry);
+        else drawCords();
+      });
+
+      wiring.addEventListener("pointercancel", event => {
+        if (wireDrag?.id !== event.pointerId) return;
+        wireDrag = null;
+        drawCords();
+      });
+
+      wiring.addEventListener("click", event => {
+        if (suppressWireClick && event.detail) event.stopPropagation();
+      }, true);
+
+      if (window.ResizeObserver) {
+        new ResizeObserver(drawCords).observe(wiring);
+      } else {
+        window.addEventListener("resize", drawCords);
+      }
+
+      function updateMatches() {
+        const found = puzzle.entries.filter(entry => entry.found).length;
+        const correct = matches.filter(match => match.result === "correct").length;
+        score.textContent = found + " de 5";
+        matchScore.textContent = correct + " de 5";
+        matchScore.setAttribute("aria-label", correct + " de 5 ligações corretas");
+        bankNote.hidden = found > 0;
+        termControls.forEach(({ entry, button, slot }) => {
+          const linked = matches.some(match => match.assigned === entry);
+          button.hidden = !entry.found;
+          slot.dataset.found = entry.found;
+          button.setAttribute("aria-label", linked ? entry.label + ", ligado" : entry.label);
+          button.setAttribute("aria-pressed", String(selectedTerm === entry));
+        });
+        matches.forEach(match => {
+          match.button.disabled = !found;
+          match.button.dataset.result = match.result;
+          const term = termControls.find(item => item.entry === match.assigned);
+          match.button.style.setProperty("--cord", term?.color ?? "");
+          const status = { correct: " · Correta", incorrect: " · Revise a ligação" }[match.result] ?? "";
+          match.answer.textContent = term ? term.entry.label + status : "";
+        });
+        check.disabled = !matches.some(match => match.assigned);
+        drawCords();
+      }
+
+      function linkTerm(match, term = selectedTerm) {
+        if (!term) {
+          matchFeedback.textContent = "Escolha primeiro um termo encontrado.";
+          return;
+        }
+        const previous = matches.find(item => item.assigned === term);
+        if (previous !== match) {
+          if (previous) {
+            previous.assigned = null;
+            previous.result = "";
+          }
+          match.assigned = term;
+          match.result = "";
+        }
+        matchFeedback.textContent = term.label + " ligado. Use Conferir ligações para verificar.";
+        selectedTerm = null;
+        updateMatches();
+      }
+
+      check.addEventListener("click", () => {
+        matches.forEach(match => {
+          if (match.assigned) match.result = match.assigned === match.entry ? "correct" : "incorrect";
+        });
+        updateMatches();
+        const correct = matches.filter(match => match.result === "correct").length;
+        matchFeedback.textContent = correct === matches.length
+          ? "Cinco ligações corretas. Rodada concluída!"
+          : correct + " de 5 corretas. Complete ou revise as ligações indicadas nas perguntas.";
+      });
+
+      for (let row = 0; row < size; row++) {
+        const line = document.createElement("div");
+        line.className = "letter-row";
+        line.setAttribute("role", "row");
+        for (let column = 0; column < size; column++) {
+          const index = row * size + column;
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "letter";
+          button.setAttribute("role", "gridcell");
+          button.setAttribute("aria-label", puzzle.board[index] + ", linha " + (row + 1) + ", coluna " + (column + 1));
+          button.dataset.cell = index;
+          button.tabIndex = index === 0 ? 0 : -1;
+          button.textContent = puzzle.board[index];
+          line.append(button);
+          cells.push(button);
+        }
+        board.append(line);
+      }
+      updateMatches();
+
+      function focusCell(index, move = true) {
+        cells[focusIndex].tabIndex = -1;
+        focusIndex = index;
+        cells[focusIndex].tabIndex = 0;
+        if (move) cells[focusIndex].focus({ preventScroll: true });
+      }
+
+      function selection(start, end) {
+        const dy = Math.floor(end / size) - Math.floor(start / size);
+        const dx = end % size - start % size;
+        if (dy && dx && Math.abs(dy) !== Math.abs(dx)) return [];
+        return path(start, [Math.sign(dy), Math.sign(dx)], Math.max(Math.abs(dy), Math.abs(dx)) + 1);
+      }
+
+      function drawPreview(start, end = start) {
+        preview.forEach(index => { delete cells[index].dataset.preview; });
+        preview = start === null ? [] : selection(start, end);
+        preview.forEach(index => { cells[index].dataset.preview = "true"; });
+      }
+
+      function finishSelection(start, end) {
+        anchor = null;
+        drawPreview(null);
+        const hit = puzzle.entries.find(entry => {
+          const first = entry.cells[0];
+          const last = entry.cells[entry.cells.length - 1];
+          return (start === first && end === last) || (start === last && end === first);
+        });
+        if (!hit) {
+          feedback.textContent = "Esse trecho não forma um dos cinco termos. Tente outra linha.";
+          return;
+        }
+        if (hit.found) {
+          feedback.textContent = hit.label + " já está marcada.";
+          return;
+        }
+        hit.found = true;
+        hit.cells.forEach(index => { cells[index].dataset.found = "true"; });
+        updateMatches();
+        if (puzzle.entries.every(entry => entry.found)) {
+          feedback.textContent = "Cinco termos encontrados. Agora complete as ligações.";
+          feedback.classList.add("complete");
+        } else {
+          feedback.textContent = "Encontrada: " + hit.label + ".";
+        }
+      }
+
+      function tap(index) {
+        if (anchor !== null && anchor !== index) {
+          finishSelection(anchor, index);
+          return;
+        }
+        anchor = anchor === index ? null : index;
+        drawPreview(anchor);
+        feedback.textContent = anchor === null ? "" : "Agora marque a outra ponta.";
+      }
+
+      function indexOfCell(element) {
+        const cell = element?.closest(".letter");
+        return cell && board.contains(cell) ? Number(cell.dataset.cell) : null;
+      }
+
+      function pointerCell(event) {
+        return indexOfCell(document.elementFromPoint(event.clientX, event.clientY));
+      }
+
+      board.addEventListener("pointerdown", event => {
+        const index = indexOfCell(event.target);
+        if (!event.isPrimary || event.button !== 0 || index === null) return;
+        drag = { id: event.pointerId, start: index, moved: false };
+        focusCell(index, false);
+        board.setPointerCapture(event.pointerId);
+        drawPreview(anchor ?? index, index);
+      });
+
+      board.addEventListener("pointermove", event => {
+        if (!drag || drag.id !== event.pointerId) return;
+        const index = pointerCell(event);
+        if (index === null) return;
+        drag.moved ||= index !== drag.start;
+        drawPreview(drag.moved ? drag.start : anchor ?? drag.start, index);
+      });
+
+      board.addEventListener("pointerup", event => {
+        if (!drag || drag.id !== event.pointerId) return;
+        const current = drag;
+        drag = null;
+        const end = pointerCell(event);
+        if (end === null) {
+          drawPreview(anchor);
+          return;
+        }
+        if (end !== current.start) finishSelection(current.start, end);
+        else if (current.moved) drawPreview(anchor);
+        else tap(end);
+      });
+
+      board.addEventListener("pointercancel", () => {
+        drag = null;
+        drawPreview(anchor);
+      });
+
+      board.addEventListener("click", event => {
+        if (event.detail !== 0) return;
+        const index = indexOfCell(event.target);
+        if (index !== null) tap(index);
+      });
+
+      board.addEventListener("keydown", event => {
+        const steps = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
+        if (event.key === "Escape") {
+          anchor = null;
+          drawPreview(null);
+          feedback.textContent = "";
+        }
+        const step = steps[event.key];
+        if (!step) return;
+        event.preventDefault();
+        const [, next] = path(focusIndex, step, 2);
+        if (next === undefined) return;
+        focusCell(next);
+        if (anchor !== null) drawPreview(anchor, next);
+      });
+    })();
+  </script>
+</body>
+</html>
