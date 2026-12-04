@@ -4359,17 +4359,16 @@ window.SENAI_TEACHING_SUPPORT = {
         ]
       },
       "18": {
-        "teacherGoal": "Apoiar cada dupla a reorganizar os dois wireframes escolhidos para celular, sem apenas diminuir a versão de computador.",
+        "teacherGoal": "Apoiar cada dupla a reorganizar dois wireframes para celular, construir o caminho de toque entre eles e tomar uma decisão a partir da visita.",
         "plainLanguage": "Responsivo é reorganizar a tela para que a pessoa consiga entender, ler e tocar o que importa no celular. Computador é a tela maior; celular é a tela menor. A área em que desenhamos cada uma é a área da tela.",
-        "say": "Não apertem o desenho do computador até caber. Decidam o que aparece primeiro no celular e testem se uma pessoa encontra e toca a ação principal.",
+        "say": "Uma pessoa abre o site no celular para encontrar a hora da oficina e a entrada. Organizem o que aparece primeiro e testem se ela consegue chegar à resposta.",
         "demo": [
-          "Coloque lado a lado uma área de tela de computador e uma de celular.",
-          "Empilhe no celular dois blocos que estavam lado a lado no computador.",
-          "Mova a informação mais importante para antes da rolagem e mantenha o botão fácil de tocar.",
-          "Mostre uma anotação curta: “horário sobe porque a pessoa decide antes de sair”.",
-          "Faça uma pessoa tentar encontrar uma informação sem receber explicação."
+          "Projete o caso da biblioteca. Mostre só como empilhar dois blocos que estavam lado a lado e confira o trecho que deixava de caber.",
+          "Abra Pane no celular e use o relógio da projeção para investigar, ligar e conferir. Cada pessoa explica o motivo de um cabo.",
+          "Identifique qual problema do jogo se aproxima da tarefa no seu wireframe. A dupla faz as outras decisões no projeto.",
+          "Peça a quem visita para experimentar sem indicação do caminho. Cada autor aponta e justifica uma decisão até 22h."
         ],
-        "studentDeliverable": "Quatro wireframes: página inicial e Página de informações em computador e celular, com mudanças anotadas e uma observação de teste registrada até 22h.",
+        "studentDeliverable": "Quatro wireframes: página inicial e Página de informações em computador e celular, um percurso navegável, uma observação do visitante e a decisão justificada de cada integrante até 22h.",
         "check": [
           "A dupla consegue dizer o que mudou entre computador e celular e por quê.",
           "No celular, título, informação prioritária e ação principal aparecem em ordem compreensível.",

@@ -640,7 +640,7 @@ window.SENAI_COURSES = {
       {
         "num": "18",
         "title": "Wireframes Responsivos",
-        "description": "Adaptar os wireframes da página inicial e da Página de informações para celular, decidindo o que aparece primeiro, o que muda de lugar e como a navegação continua compreensível em uma tela menor.",
+        "description": "Resolva problemas de sites em telas pequenas. Adapte os dois wireframes da Aula 17 para celular e teste o caminho que uma pessoa usaria para encontrar uma informação.",
         "objectives": [
           "Interfaces Web e App: wireframes responsivos."
         ],
@@ -654,25 +654,27 @@ window.SENAI_COURSES = {
         "schedule": [
           {
             "horario": "19:00 - 19:45",
-            "atividade": "Retomar os dois wireframes da Aula 17. Comparar a mesma página no computador e no celular: localizar o que aparece primeiro, o que fica abaixo, o que muda de ordem e qual ação continua fácil de tocar. Responsivo significa reorganizar a tela para que a tarefa continue clara em tamanhos diferentes; não é apenas encolher o desenho."
+            "atividade": "Mostrar a mesma tarefa no computador e no celular. Jogar Pane no celular em três etapas cronometradas: investigar as cinco panes, ligar os consertos e conferir uma decisão. Abrir o arquivo da Aula 17 ou o exemplo e apontar que conserto ajuda a tarefa do visitante."
           },
           {
             "horario": "20:05 - 20:50",
-            "atividade": "Desenhar a versão de celular da página inicial. Na área da tela do celular, colocar primeiro título, informação e ação prioritários; empilhar o que ficava lado a lado no computador; decidir como o menu aparece. Anotar ao lado uma mudança e o motivo dela."
+            "atividade": "Reorganizar os blocos da página inicial no editor. Conferir o que aparece antes de rolar e escolher como o menu aparece, o que o botão diz e o que ele abre. Comparar com o computador e indicar uma decisão de prioridade."
           },
           {
             "horario": "20:50 - 21:30",
-            "atividade": "Adaptar a Página de informações para celular e conferir o caminho entre as duas telas. A dupla marca o que se mantém, o que muda de ordem e o que pode ficar depois porque é secundário. Alternar quem desenha e quem lê o caminho como visitante."
+            "atividade": "Adaptar a Página de informações para celular. Trocar quem usa o editor e quem confere a tarefa. Abrir o protótipo em modo visitante e testar ida, acesso à informação e volta. Experimentar no smartphone, quando disponível."
           },
           {
             "horario": "21:30 - 22:00",
             "atividade": "Teste entre pares no papel ou no computador: outra pessoa tenta encontrar uma informação e concluir a ação principal no wireframe de celular. Registrar onde ela hesitou e ajustar, se a observação justificar. Salvar ou fotografar as quatro telas. Das 22:00 às 22:30: consolidação opcional do que já foi feito — comparar o caminho no computador e no celular, explicar uma prioridade a outra pessoa e organizar os arquivos. Não há nova entrega, critério, nota ou registro avaliativo."
           }
         ],
-        "methodology": "Comparação de uma mesma tarefa em computador e celular, adaptação prática de dois wireframes e teste entre pares. A turma toma decisões de prioridade, ordem e toque; o docente usa perguntas e observação para mediar, sem transformar o preenchimento de itens em comprovação automática de aprendizagem.",
-        "resources": "Projetor, computador com navegador ou papel A4, régua, caneta, molduras de computador e celular, e os wireframes da Aula 17. Alternativa sem internet: recortar e reorganizar blocos em uma moldura de celular. Casos fictícios; não usar dados pessoais.",
+        "methodology": "Diagnóstico de panes com cabos, adaptação prática de dois wireframes e teste entre pares. A turma leva um conserto do jogo ao projeto, decide prioridade, ordem e toque e revê a tela a partir de uma observação. Docente acompanha cada integrante e usa o resultado do jogo para orientar a conversa.",
+        "resources": "Laboratório, computador, navegador, smartphones disponíveis e projetor. A oficina e o exemplo funcionam em HTML offline. Para trabalhar no papel, desenhar as quatro molduras, mover os blocos e marcar a navegação com setas. Os projetos usam casos fictícios.",
         "observation": "Conteúdo, teste e evidência previstos até 22:00, com intervalo de 19:45 a 20:05. Das 22:00 às 22:30: consolidação opcional do trabalho concluído, sem conteúdo, requisito, nota, entrega ou evidência avaliativa nova. A execução, a aprendizagem observada, a frequência e registros institucionais dependem do docente.",
-        "continuity": "Reserva antes das 22h: ciclos autônomos e graduais de até 90 minutos. Ciclo 1 (30 min): alternar os papéis de autor e visitante e testar outra tarefa nos wireframes de celular; conferir se a pessoa encontra a informação e a ação principal sem ajuda. Ciclo 2 (30 min): escolher um bloco secundário, mover sua posição no celular e comparar as duas ordens com uma justificativa. Ciclo 3 (30 min): repetir o teste com outra pessoa ou variar a tarefa, mantendo as mesmas quatro telas. Sem dupla: escrever a tarefa em um papel, afastar-se dos wireframes e seguir o caminho como visitante; depois registrar somente a própria decisão de revisão. Sem internet: recortar blocos e reorganizá-los em papel. Cada ciclo termina em uma marcação visível no wireframe ou numa anotação curta, sem criar uma entrega adicional obrigatória."
+        "continuity": "Antes das 22h, abrir uma das três missões de até 30 minutos. Em Achou de primeira?, trocar quem visita e comparar o primeiro toque. Em Duas ordens, mover um bloco secundário, comparar as ordens e marcar a preferida. Em Outro destino, comparar a volta pelo cabeçalho com Links visíveis e Botão “Menu”. Cada missão tem etapas de 8, 12 e 10 minutos e pode avançar com o resultado em mãos. Individualmente, fechar o editor, fazer a visita e anotar a própria decisão. Usar o HTML local sem internet ou simular os toques em quatro molduras de papel.",
+        "workshopHref": "modelos/design-web/aula-18/index.html",
+        "workshopSummary": "quebra-cabeça · duas larguras · visita"
       },
       {
         "num": "19",
