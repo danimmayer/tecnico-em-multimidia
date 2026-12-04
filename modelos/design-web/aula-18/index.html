@@ -227,6 +227,42 @@ footer p{margin:.1rem 0}
 @media (prefers-reduced-motion:no-preference){
  .button,.wire-card{transition:background-color 125ms,border-color 125ms}
 }
+.portaria-link{background:#ffe27a;color:#32202c;border-color:#d1aa38}
+.portaria-link:hover{background:#fff0a7}
+#portaria{--signal:#ffde70;--plum:#302039;--slate:#5f4d5f}
+.call-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem 1.35rem;align-items:end;background:var(--plum);
+  color:var(--white);border-radius:14px 14px 0 0;padding:clamp(1rem,3vw,2.25rem);border-bottom:5px solid var(--signal)}
+.call-header .eyebrow{color:var(--signal)}
+.call-header p:last-child{margin:.45rem 0 0}
+.call-score{background:var(--signal);color:var(--plum);border-radius:7px;padding:.7rem .9rem;font:800 .84rem/1.5 var(--code)}
+.call-brief{background:#fcf0cd;border:1px solid #d8bb71;border-top:0;border-radius:0 0 14px 14px;padding:clamp(.85rem,2.7vw,1.45rem);
+  display:grid;gap:.3rem;margin-bottom:1rem}
+.call-brief p{margin:0;max-width:76ch}
+.call-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);align-items:start;gap:1rem}
+.call-grid h3{margin-bottom:.45rem}
+.call-board{background:#f3eaf9;border-color:#d0bacf}
+.call-phone{border:2px solid var(--plum);border-radius:13px;overflow:hidden;background:var(--white);margin:.7rem 0}
+.call-phone-heading{background:var(--plum);color:var(--white);font:750 .81rem/1.35 var(--code);padding:.68rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem}
+.call-phone-heading span+span{color:var(--signal)}
+.call-tiles,.call-deck{display:grid;gap:.48rem;padding:0;margin:.7rem 0;list-style:none}
+.call-deck{grid-template-columns:repeat(2,minmax(0,1fr))}
+.call-tiles{margin:0;padding:.6rem;min-height:6rem;align-content:start}
+.call-tile{min-height:44px;text-align:left;background:#fffefa;border:1px solid #cbb9cf;border-radius:7px;padding:.5rem .62rem;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem .4rem;align-items:start;width:100%;overflow-wrap:anywhere}
+button.call-tile:hover{background:#f8ecfc;border-color:var(--brand)}
+.call-tile small{color:var(--slate);grid-column:1}
+.call-tile b{font:700 .72rem/1.4 var(--code);margin-top:.12rem;white-space:nowrap}
+.call-tiles .call-tile[data-link]{background:#f0e4ff;border-color:#9976c9}
+.call-tiles button[data-link]{color:var(--brand-dark);font-weight:760}
+.call-log{min-height:1.5rem;font-weight:720;color:var(--brand-dark);margin:.55rem 0}
+.call-night{margin:.85rem 0 0}
+#call-controls{margin-top:1rem}
+#call-victory{border:2px solid #bd9b2b;background:#fff1b6;margin-top:1rem}
+@media (max-width:680px){
+  .call-grid,.call-header{grid-template-columns:1fr}
+  .call-score{justify-self:start}
+}
+@media (max-width:455px){.call-deck{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -244,6 +280,7 @@ footer p{margin:.1rem 0}
         <div class="toolbar">
           <button class="button" type="button" data-go="desafio">Jogar Pane no celular <span aria-hidden="true">↗</span></button>
           <a class="button secondary" href="#projeto">Ir para o projeto</a>
+          <button class="button portaria-link" type="button" data-go="portaria">Jogar Caos na portaria</button>
         </div>
       </div>
       <div class="specimen" aria-hidden="true">
@@ -429,6 +466,7 @@ footer p{margin:.1rem 0}
           <button class="button secondary" id="download-visit" type="button">Salvar visita navegável</button>
           <p class="note">O segundo arquivo abre a visita em outro aparelho. Compartilhe o arquivo pelo canal combinado em aula.</p>
           <p id="export-status" class="start-alert" role="status"></p>
+          <button class="button portaria-link" type="button" data-go="portaria">Jogar Caos na portaria</button>
         </div>
       </div>
     </section>
@@ -458,6 +496,63 @@ footer p{margin:.1rem 0}
       <p class="note">Das 22h às 22h30, reabra o trabalho concluído, refaça uma visita conhecida ou organize seus arquivos.</p>
     </section>
   </div>
+  <section id="portaria" aria-labelledby="call-title" hidden>
+    <div class="call-header">
+      <div>
+        <p class="eyebrow">Festival Vira-Luz · Jogo</p>
+        <h2 id="call-title" tabindex="-1">Caos na portaria</h2>
+        <p>Encaixe as cartas no celular e faça o visitante chegar ao destino e voltar.</p>
+      </div>
+      <div id="call-score" class="call-score" aria-label="Placar"></div>
+    </div>
+    <div class="call-brief">
+      <h3 id="call-shift" tabindex="-1"></h3>
+      <p id="call-brief"></p>
+      <p><strong>Missão da visita.</strong> <span id="call-task"></span></p>
+    </div>
+    <div id="call-layout">
+      <div class="call-grid">
+        <div class="card call-board">
+          <h3>Celular</h3>
+          <div class="segmented" aria-label="Tela para montar">
+            <button type="button" data-call-page="home" aria-pressed="true">Página inicial</button>
+            <button type="button" data-call-page="info" aria-pressed="false">Página de informações</button>
+          </div>
+          <div class="call-phone">
+            <div class="call-phone-heading"><span id="call-board-page"></span><span id="call-capacity" aria-live="polite"></span></div>
+            <ol id="call-placed" class="call-tiles" aria-label="Cartas montadas"></ol>
+          </div>
+          <p class="note">A ordem na tela segue a ordem das cartas. Toque em uma carta montada para tirá-la.</p>
+          <button id="call-play" class="button" type="button">Simular visita</button>
+        </div>
+        <div class="card">
+          <h3>Cartas disponíveis</h3>
+          <p class="note">Toque numa carta para colocá-la na tela escolhida. Cada carta ocupa de 1 a 3 espaços e cabe em uma das telas.</p>
+          <ul id="call-deck" class="call-deck"></ul>
+        </div>
+      </div>
+    </div>
+    <div id="call-visit" class="card" hidden>
+      <h3 id="call-visit-page" tabindex="-1"></h3>
+      <p class="note">Use os botões nesta tela como visitante. Tente fazer a ida e a volta em dois toques.</p>
+      <div class="call-phone">
+        <div class="call-phone-heading"><span>Festival Vira-Luz</span><span id="call-touch-count"></span></div>
+        <ul id="call-visit-cards" class="call-tiles"></ul>
+      </div>
+    </div>
+    <p id="call-status" class="call-log" role="status" tabindex="-1"></p>
+    <div id="call-controls" class="toolbar">
+      <button id="call-edit" class="button secondary" type="button" hidden>Voltar às cartas</button>
+      <button id="call-next" class="button portaria-link" type="button" hidden>Próximo chamado</button>
+      <a class="button secondary" href="#inicio">Voltar à oficina</a>
+    </div>
+    <div id="call-victory" class="card" hidden>
+      <h3>Portaria reaberta</h3>
+      <p>Você resolveu os nove chamados. Na revanche, tente passar mais chamados na primeira visita.</p>
+      <button id="call-restart" class="button" type="button">Sortear outro plantão</button>
+    </div>
+    <p class="note call-night">Em dupla, troquem quem monta e quem visita a cada chamado. Se estiver só, faça os dois papéis. Até 22h, avance nos chamados. Das 22h às 22h30, você pode refazer uma montagem que já testou.</p>
+  </section>
 </main>
 <footer><p>Design Web · Técnico em Multimídia · Aula 18</p><p>Seus arquivos ficam neste aparelho.</p></footer>
 <script>
@@ -638,9 +733,10 @@ $('project-file').addEventListener('change', async event => {
 
 function activate(destination, focus = true) {
   const editing = project && projectStages.includes(destination);
-  stage = editing || ['inicio','desafio','projeto'].includes(destination) ? destination : 'projeto';
+  stage = editing || ['inicio','desafio','projeto','portaria'].includes(destination) ? destination : 'projeto';
   $('inicio').hidden = stage !== 'inicio' && stage !== 'projeto';
   $('desafio').hidden = stage !== 'desafio';
+  $('portaria').hidden = stage !== 'portaria';
   $('work').hidden = !editing;
   for (const id of projectStages) $(id).hidden = stage !== id;
   for (const button of all('.rail button')) {
@@ -654,9 +750,10 @@ function activate(destination, focus = true) {
   if (stage === 'testar') renderTest();
   if (stage === 'guardar') renderSave();
   if (stage === 'missoes') renderMission();
+  if (stage === 'portaria') openPortaria();
   if (focus) {
     const headings = {inicio:'start-title', projeto:'project-title', desafio:'puzzle-title',
-      editar:'edit-title', testar:'test-title', guardar:'save-title', missoes:'missions-title'};
+      editar:'edit-title', testar:'test-title', guardar:'save-title', missoes:'missions-title', portaria:'call-title'};
     window.scrollTo(0,0);
     $(headings[stage]).focus({preventScroll:stage !== 'projeto'});
     if (stage === 'projeto') $('projeto').scrollIntoView({block:'center'});
@@ -1336,6 +1433,355 @@ $('mission-next').addEventListener('click', () => {
   renderMission();
 });
 setInterval(missionTick,400);
+
+const portariaKey = 'senai-design-web-aula18-portaria-v1';
+const calls = [
+  {
+    title:'O portão mudou', situation:'Um temporal fechou o portão da praça. O mapa ilustrado ainda mostra a entrada antiga.',
+    task:'Descubra a nova entrada, encontre o caminho acessível e volte ao início.',
+    alert:'Use a entrada da Rua Cedro', context:'Portão da praça interditado',
+    button:'Ver acesso pela Rua Cedro', detail:'Rampa pela calçada da estação',
+    description:'Depois da banca de jornais, siga pela calçada da estação até o portão lateral.',
+    stale:'Entre pelo portão da praça', decoy:'Ver horário de abertura'
+  },
+  {
+    title:'Última van', situation:'O motorista antecipou a última saída. A turma da montagem está desmontando o palco e precisa se localizar.',
+    task:'Confira a hora da última van, ache o ponto de embarque e volte ao início.',
+    alert:'Última van às 20h40', context:'Embarque a partir das 20h30',
+    button:'Ver ponto da última van', detail:'Embarque na parada B, Rua Cedro',
+    description:'Saia pela lateral e procure a placa B em frente à farmácia.',
+    stale:'Última van às 21h10', decoy:'Ver como chegar ao festival'
+  },
+  {
+    title:'Cartazes sem senha', situation:'As senhas impressas acabaram. Ainda há lugares na oficina de cartazes e a recepção mudou o procedimento.',
+    task:'Saiba como conseguir uma vaga, ache a mesa de inscrição e volte ao início.',
+    alert:'Inscreva-se sem senha impressa', context:'Restam lugares no turno das 18h',
+    button:'Ver mesa de inscrição', detail:'Inscrição na mesa azul do galpão',
+    description:'Apresente seu nome no balcão. A mesa azul fica ao lado do mural de cartazes.',
+    stale:'Retire a senha impressa no portão', decoy:'Ver galeria de cartazes'
+  },
+  {
+    title:'Troca na passagem de som', situation:'A montagem do palco central atrasou. O público começou a ir para lá pela rota do cartaz.',
+    task:'Veja para onde o show foi transferido, ache a rota até ele e volte ao início.',
+    alert:'Show transferido para o pátio', context:'O horário das 19h foi mantido',
+    button:'Ver caminho para o pátio', detail:'Acesso ao pátio pelo corredor 2',
+    description:'Passe ao lado da bilheteria e siga as placas para o corredor 2.',
+    stale:'Show no palco central', decoy:'Ver todos os shows'
+  },
+  {
+    title:'Sessão com Libras', situation:'A sessão com interpretação foi transferida para um espaço com visibilidade melhor.',
+    task:'Descubra onde será a sessão com Libras, localize a plateia e volte ao início.',
+    alert:'Sessão com Libras na sala B', context:'Entrada liberada a partir das 18h15',
+    button:'Ver chegada à sala B', detail:'Entre pela lateral junto ao mural',
+    description:'Use a segunda porta ao lado do mural. Os assentos de melhor visibilidade ficam junto ao corredor.',
+    stale:'Sessão com Libras na sala A', decoy:'Ver lista de sessões'
+  },
+  {
+    title:'Sumiu da banca', situation:'A equipe de achados e perdidos saiu da recepção e montou atendimento perto das oficinas.',
+    task:'Descubra onde pedir ajuda, veja o que informar e volte ao início.',
+    alert:'Achados e perdidos no balcão 3', context:'Atendimento até as 20h50',
+    button:'Ver como recuperar um item', detail:'Descreva o item à equipe do balcão 3',
+    description:'Junto à oficina de cartazes, diga onde e quando o item foi visto pela última vez.',
+    stale:'Achados e perdidos na recepção', decoy:'Ver expositores no galpão'
+  },
+  {
+    title:'Fila dobrando a esquina', situation:'A troca da pulseira continua lotada na entrada principal. A organização abriu outra estação.',
+    task:'Ache a fila mais curta para trocar a pulseira, localize o ponto e volte ao início.',
+    alert:'Troque a pulseira na fila lateral', context:'Atendimento para quem já está com ingresso',
+    button:'Ver ponto de troca da pulseira', detail:'Tenda amarela junto ao portão 2',
+    description:'Mostre seu ingresso na tenda amarela antes de entrar. A fila começa no portão 2.',
+    stale:'Troca apenas na entrada principal', decoy:'Ver onde comprar ingresso'
+  },
+  {
+    title:'Pausa no ruído', situation:'Depois da passagem de som, famílias pediram um lugar mais silencioso para esperar a próxima atividade.',
+    task:'Veja onde fica a sala silenciosa, encontre o percurso e volte ao início.',
+    alert:'Sala silenciosa no bloco D', context:'Aberta durante os shows',
+    button:'Ver caminho da sala silenciosa', detail:'Porta verde após o corredor externo',
+    description:'Do pátio, siga pelo corredor externo até o bloco D. A sala é a primeira porta verde.',
+    stale:'Sala silenciosa no bloco C', decoy:'Ver onde fica o palco'
+  },
+  {
+    title:'Bebedouro fora de serviço', situation:'O bebedouro da praça parou. A organização deslocou o ponto de água para dentro do galpão.',
+    task:'Descubra onde encher a garrafa, localize o ponto de água e volte ao início.',
+    alert:'Ponto de água no galpão', context:'Pode encher sua própria garrafa',
+    button:'Ver ponto de água no galpão', detail:'Mesa de água junto à saída 4',
+    description:'Vá até o fundo do galpão e procure a mesa de água; a equipe fica ao lado da saída 4.',
+    stale:'Bebedouro disponível na praça', decoy:'Ver pontos de alimentação'
+  }
+];
+const callLevels = [
+  {title:'Plantão aberto', space:{home:7,info:6},
+    rule:'Abra a Página inicial pelo aviso atualizado. Depois dele, deixe um botão que indique o destino. Na Página de informações, mostre a resposta antes do botão de voltar.'},
+  {title:'Público chegando', space:{home:5,info:5}, contextAt:'home',
+    rule:'Na Página inicial, o público precisa ver o aviso atualizado e o dado de apoio antes do botão. Na Página de informações, coloque a resposta antes da volta.'},
+  {title:'A tela encolheu', space:{home:2,info:4}, contextAt:'info',
+    rule:'Os dois espaços da Página inicial precisam acomodar o aviso e o botão. Coloque o dado de apoio na Página de informações antes de voltar. Compare as versões das cartas.'},
+  {title:'Dois públicos', space:{home:4,info:5}, schedule:true,
+    rule:'Na Página inicial, mantenha o botão para o destino e outro para quem quer a Programação geral. A visita deste chamado precisa achar seu destino no primeiro toque.'},
+  {title:'O mapa detalhado', space:{home:4,info:4}, fullAnswer:true,
+    rule:'Mantenha o aviso e o botão na Página inicial. Este visitante precisa da resposta com a descrição completa antes de voltar.'},
+  {title:'Fila no destino', space:{home:3,info:4}, contextAt:'info',
+    rule:'Leve o visitante da Página inicial à resposta. Coloque também o dado de apoio na Página de informações antes do botão de voltar.'},
+  {title:'Espaço para o cartaz', space:{home:6,info:4}, withPoster:true,
+    rule:'O cartaz também precisa ficar na Página inicial. Deixe o aviso e o botão do chamado antes do cartaz.'},
+  {title:'Dois destinos, três espaços', space:{home:3,info:4}, schedule:true, contextAt:'info',
+    rule:'Encaixe o aviso e os dois botões na Página inicial. Faça o visitante chegar à resposta e ao dado de apoio na Página de informações, com uma volta.'},
+  {title:'Último chamado', space:{home:3,info:4}, contextAt:'home', fullAnswer:true,
+    rule:'Na Página inicial, mostre o aviso e o dado de apoio antes do botão. Na Página de informações, encaixe a resposta completa e a volta.'}
+];
+const callCardIds = ['alert','short-alert','context','go','answer','short-answer','back','old','poster','vague','decoy'];
+const callBoardPages = ['home','info'];
+let portaria;
+let callPage = 'home';
+let callVisit = '';
+let callFirst = '';
+let callMessage = '';
+
+function newPortaria() {
+  return {
+    queue:shuffle(calls.map((_,index) => index)),
+    turn:0, firstPass:0, tries:0, cleared:false,
+    cards:shuffle(callCardIds), home:[], info:[]
+  };
+}
+
+function isSavedPortaria(saved) {
+  if (!saved || !Number.isInteger(saved.turn) || saved.turn < 0 || saved.turn >= calls.length) return false;
+  if (!Array.isArray(saved.queue) || saved.queue.length !== calls.length ||
+      new Set(saved.queue).size !== calls.length || saved.queue.some(index => !Number.isInteger(index) || !calls[index])) return false;
+  if (!Array.isArray(saved.cards) || saved.cards.length !== callCardIds.length ||
+      new Set(saved.cards).size !== callCardIds.length || saved.cards.some(id => !callCardIds.includes(id))) return false;
+  if (!callBoardPages.every(id => Array.isArray(saved[id]))) return false;
+  const used = [...saved.home,...saved.info];
+  return new Set(used).size === used.length && used.every(id => callCardIds.includes(id)) &&
+    typeof saved.cleared === 'boolean' && Number.isInteger(saved.firstPass) && Number.isInteger(saved.tries);
+}
+
+function storePortaria() {
+  writeLocal(portariaKey,portaria);
+}
+
+function callLevel() {
+  return callLevels[portaria.turn % callLevels.length];
+}
+
+function callCards() {
+  const call = calls[portaria.queue[portaria.turn]];
+  return {
+    alert:{name:call.alert, body:call.situation, space:2},
+    'short-alert':{name:call.alert, body:'', space:1},
+    context:{name:call.context, body:'Dado de apoio', space:1},
+    go:{name:call.button, body:'Botão para Página de informações', space:1, to:'info'},
+    answer:{name:call.detail, body:call.description, space:3},
+    'short-answer':{name:call.detail, body:'', space:2},
+    back:{name:'Voltar ao início', body:'Botão para Página inicial', space:1, to:'home'},
+    old:{name:call.stale, body:'Texto que estava no site original', space:2},
+    poster:{name:'Cartaz do Festival Vira-Luz', body:'Arte com programação', space:3},
+    vague:{name:'Saiba mais', body:'Botão para Página de informações', space:1, to:'info'},
+    decoy:{name:call.decoy, body:'Botão para Programação geral', space:1, to:'schedule'}
+  };
+}
+
+function callSpace(pageId,cards) {
+  return portaria[pageId].reduce((sum,id) => sum + cards[id].space,0);
+}
+
+function callTile(card, action, options = {}) {
+  const tile = el(action ? 'button' : 'div','call-tile');
+  if (card.to) tile.dataset.link = '';
+  tile.append(el('strong','',card.name));
+  if (!options.visit) {
+    tile.append(el('b','',String(card.space) + (card.space === 1 ? ' espaço' : ' espaços')));
+  }
+  if (card.body && !(options.visit && card.to)) tile.append(el('small','',card.body));
+  if (action) {
+    tile.type = 'button';
+    if (options.label) tile.setAttribute('aria-label',options.label);
+    tile.addEventListener('click',action);
+  }
+  const item = el('li');
+  item.append(tile);
+  return item;
+}
+
+function moveCallCard(id, removing = false) {
+  const cards = callCards();
+  const selected = portaria[callPage];
+  if (!removing && callSpace(callPage,cards) + cards[id].space > callLevel().space[callPage]) {
+    callMessage = 'Essa carta ocupa ' + cards[id].space + ' espaços. Tire uma carta da tela ou procure uma versão mais curta.';
+    $('call-status').textContent = callMessage;
+    $('call-status').focus();
+    return;
+  }
+  if (removing) selected.splice(selected.indexOf(id),1);
+  else selected.push(id);
+  callMessage = cards[id].name + (removing ? ' voltou ao baralho.' : ' entrou em ' + pageNames[callPage] + '.');
+  storePortaria();
+  renderPortaria();
+  const peer = $(removing ? 'call-deck' : 'call-placed').querySelector('[data-call-card="' + id + '"]');
+  peer?.focus({preventScroll:true});
+}
+
+function checkCall() {
+  const {home,info} = portaria;
+  const level = callLevel();
+  const action = home.indexOf('go');
+  const detail = info.findIndex(id => id === 'answer' || id === 'short-answer');
+  const back = info.indexOf('back');
+  if (home.includes('old') || info.includes('old')) return 'A tela ainda mostra a informação antiga. Tire essa carta.';
+  if (home[0] !== 'alert' && home[0] !== 'short-alert') return 'Faça o visitante ler o aviso atualizado antes de qualquer outra carta na Página inicial.';
+  if (callFirst !== 'go') return 'Use um rótulo que diga aonde o botão vai. O visitante tocou em “Saiba mais”.';
+  if (detail < 0 || detail >= back) return 'Na Página de informações, coloque a resposta antes do botão de voltar.';
+  if (level.contextAt) {
+    const context = portaria[level.contextAt].indexOf('context');
+    const before = level.contextAt === 'home' ? action : back;
+    if (context < 0 || context >= before) return 'Coloque o dado de apoio antes do botão em ' + pageNames[level.contextAt] + '.';
+  }
+  if (level.schedule && !home.includes('decoy')) return 'Deixe também o botão da Programação geral na Página inicial.';
+  if (level.fullAnswer && info[detail] !== 'answer') return 'Use a carta da resposta com a descrição completa.';
+  if (level.withPoster && home.indexOf('poster') <= action) return 'Coloque o cartaz depois do botão na Página inicial.';
+  return '';
+}
+
+function visitCall(id, card) {
+  if (callVisit === 'home' && card.to === 'info') {
+    callFirst = id;
+    callVisit = 'info';
+    callMessage = portaria.info.includes('back') ? 'Página de informações aberta.' :
+      'A Página de informações abriu. Volte às cartas e monte o caminho de retorno.';
+  } else if (callVisit === 'info' && id === 'back') {
+    callMessage = checkCall();
+    callVisit = '';
+    if (!callMessage) {
+      if (!portaria.cleared && portaria.tries === 1) portaria.firstPass += 1;
+      portaria.cleared = true;
+      callVisit = 'cleared';
+      callMessage = 'Chamado resolvido em dois toques. A pessoa chegou à informação e voltou ao início.';
+      storePortaria();
+    }
+  } else {
+    callVisit = '';
+    callMessage = card.to === 'schedule' ?
+      'Você chegou à Programação geral. Monte um botão que leve direto ao destino do chamado.' :
+      'Esse botão volta ao início. Monte a ida na Página inicial e a volta na Página de informações.';
+  }
+  renderPortaria();
+  $(callVisit === 'info' ? 'call-visit-page' : callVisit === 'cleared' && portaria.turn < calls.length - 1 ?
+    'call-next' : 'call-status').focus();
+}
+
+function renderPortaria() {
+  const call = calls[portaria.queue[portaria.turn]];
+  const {space,title,rule} = callLevel();
+  const cards = callCards();
+  const editing = !callVisit;
+  const cleared = callVisit === 'cleared';
+  const browsing = !editing && !cleared;
+  const last = portaria.turn === calls.length - 1;
+  $('call-score').textContent = (portaria.turn + Number(portaria.cleared)) + ' de ' + calls.length +
+    ' resolvidos · ' + portaria.firstPass + ' de primeira';
+  $('call-shift').textContent = call.title + ' · ' + title;
+  $('call-brief').textContent = call.situation + ' ' + rule;
+  $('call-task').textContent = call.task;
+  $('call-layout').hidden = !editing;
+  $('call-visit').hidden = !browsing;
+  $('call-play').hidden = !editing;
+  $('call-edit').hidden = editing;
+  $('call-edit').textContent = cleared ? 'Refazer este chamado' : 'Voltar às cartas';
+  $('call-next').hidden = !cleared || last;
+  $('call-victory').hidden = !cleared || !last;
+  $('call-status').textContent = callMessage;
+  if (editing) {
+    for (const button of all('[data-call-page]')) button.setAttribute('aria-pressed',String(button.dataset.callPage === callPage));
+    $('call-board-page').textContent = pageNames[callPage];
+    $('call-capacity').textContent = callSpace(callPage,cards) + ' de ' + space[callPage] + ' espaços';
+    const selected = portaria[callPage];
+    const placed = selected.map(id => {
+      const item = callTile(cards[id],() => moveCallCard(id,true),{label:'Tirar ' + cards[id].name});
+      item.firstChild.dataset.callCard = id;
+      return item;
+    });
+    if (placed.length === 0) placed.push(el('li','note','Monte a tela com as cartas disponíveis.'));
+    $('call-placed').replaceChildren(...placed);
+    const available = portaria.cards.filter(id => !portaria.home.includes(id) && !portaria.info.includes(id));
+    $('call-deck').replaceChildren(...available.map(id => {
+      const item = callTile(cards[id],() => moveCallCard(id));
+      item.firstChild.dataset.callCard = id;
+      return item;
+    }));
+  }
+  if (browsing) {
+    $('call-visit-page').textContent = pageNames[callVisit];
+    $('call-touch-count').textContent = (callVisit === 'home' ? '0' : '1') + ' de 2 toques';
+    $('call-visit-cards').replaceChildren(...portaria[callVisit].map(id =>
+      callTile(cards[id],cards[id].to ? () => visitCall(id,cards[id]) : null,{visit:true})));
+  }
+}
+
+function openPortaria() {
+  if (!portaria) {
+    const saved = readLocal(portariaKey);
+    portaria = isSavedPortaria(saved) ? saved : newPortaria();
+    if (portaria.cleared) {
+      callVisit = 'cleared';
+      callMessage = 'Chamado resolvido. Avance ou refaça a montagem.';
+    }
+    storePortaria();
+  }
+  renderPortaria();
+}
+
+for (const button of all('[data-call-page]')) button.addEventListener('click', () => {
+  callPage = button.dataset.callPage;
+  callMessage = '';
+  renderPortaria();
+});
+$('call-play').addEventListener('click', () => {
+  const cards = callCards();
+  if (!portaria.home.some(id => cards[id].to)) {
+    callMessage = 'Coloque um botão na Página inicial para fazer o primeiro toque.';
+    $('call-status').textContent = callMessage;
+    $('call-status').focus();
+    return;
+  }
+  portaria.tries += 1;
+  storePortaria();
+  callVisit = 'home';
+  callFirst = '';
+  callMessage = '';
+  renderPortaria();
+  $('call-visit-page').focus();
+});
+$('call-edit').addEventListener('click', () => {
+  callVisit = '';
+  callMessage = '';
+  renderPortaria();
+  all('[data-call-page]').find(button => button.dataset.callPage === callPage).focus();
+});
+
+function startCall() {
+  callPage = 'home';
+  callVisit = '';
+  callMessage = '';
+  storePortaria();
+  renderPortaria();
+  $('call-shift').focus();
+}
+
+$('call-next').addEventListener('click', () => {
+  if (!portaria.cleared || portaria.turn >= calls.length - 1) return;
+  portaria.turn += 1;
+  portaria.cards = shuffle(callCardIds);
+  portaria.home = [];
+  portaria.info = [];
+  portaria.tries = 0;
+  portaria.cleared = false;
+  startCall();
+});
+$('call-restart').addEventListener('click', () => {
+  portaria = newPortaria();
+  startCall();
+});
 
 activate(location.hash.slice(1) || 'inicio',Boolean(location.hash));
 </script>
