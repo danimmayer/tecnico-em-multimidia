@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filme que não existe · Oficina de montagem</title>
+  <link rel="stylesheet" href="oficina.css">
+  <script src="media.js" defer></script>
+  <script src="media-extra.js" defer></script>
+  <script src="oficina.js" defer></script>
+</head>
+<body>
+  <main class="mesa">
+    <header>
+      <p class="uc">Produção Audiovisual <span aria-hidden="true">/</span> Oficina de montagem</p>
+      <h1>Filme que<br class="wide-break"> não existe.</h1>
+      <p>Invente um trailer de <strong>8 segundos.</strong> Pode ser suspense, comédia ou algo absurdo. Duas imagens dão as pistas. O título revela o filme.</p>
+      <a class="rodada-opcional" href="caca-palavras/index.html" target="_blank" rel="noopener">
+        Caça-palavras <span>Rodada opcional ↗</span>
+      </a>
+    </header>
+    <div class="bancada">
+      <section class="montagem" aria-label="Montagem">
+        <h2 id="selecao">Escolha a primeira imagem.</h2>
+        <p class="ajuda" id="ajuda">Clique em uma imagem para abrir o trailer.</p>
+        <div class="acervo" id="acervo" aria-label="Imagens disponíveis"></div>
+
+        <div class="ordem" aria-label="Ordem das imagens">
+          <button type="button" id="primeiro" aria-pressed="true"><span>Plano 1</span><strong>Escolher</strong></button>
+          <button type="button" id="segundo" aria-pressed="false"><span>Plano 2</span><strong>Escolher</strong></button>
+          <button type="button" id="inverter" title="Trocar os dois planos de lugar" disabled>Inverter<br>a ordem</button>
+        </div>
+
+        <label for="titulo">Título do filme</label>
+        <input id="titulo" name="titulo" maxlength="36" autocomplete="off" placeholder="Invente um título">
+        <p class="dica">No trailer, o título aparece depois dos dois planos.</p>
+
+        <details class="etapa">
+          <summary>Ritmo do corte</summary>
+          <label for="corte">Quando entra o Plano 2?</label>
+          <select id="corte">
+            <option value="2600">Corte original · 2,6 s</option>
+            <option value="1400">Corte cedo · 1,4 s</option>
+            <option value="3800">Corte tarde · 3,8 s</option>
+          </select>
+          <p class="dica">Escolha outro corte e compare. Veja qual imagem chama mais atenção. O trailer continua com 8 segundos.</p>
+          <button type="button" id="comparar" disabled>Comparar cortes</button>
+        </details>
+
+        <details class="etapa">
+          <summary>Mais imagens e foto própria</summary>
+          <div class="acervo" id="acervo-extra" aria-label="Mais imagens"></div>
+          <label for="foto" class="foto-label">Usar uma foto do computador</label>
+          <input id="foto" type="file" accept="image/jpeg,image/png,image/webp">
+          <p class="dica">Escolha Plano 1 ou Plano 2. Abra uma foto JPG, PNG ou WebP de um detalhe sem pessoas. Confira a imagem na tela.</p>
+        </details>
+      </section>
+      <section class="projecao" aria-label="Teste e exportação">
+        <div class="tela">
+          <canvas id="quadro" width="960" height="540" aria-label="Imagem do trailer"></canvas>
+          <p id="marcador" hidden></p>
+          <div id="vazio">A primeira imagem do<br>seu trailer entra aqui.</div>
+        </div>
+        <div class="controles">
+          <button type="button" id="assistir" class="principal" disabled>Assistir</button>
+          <button type="button" id="baixar" disabled>Baixar vídeo</button>
+          <button type="button" id="reiniciar" class="texto">Nova montagem</button>
+        </div>
+        <p id="estado" class="estado" role="status" aria-live="polite">Escolha uma imagem para assistir ao primeiro plano.</p>
+        <p class="dica final">Depois de comparar, mude o título e um plano ou o ritmo para sugerir outro filme. Até as 22h, baixe as duas versões e mostre seu corte.</p>
+      </section>
+    </div>
+    <dialog id="confirmacao">
+      <form method="dialog">
+        <h2>Começar outra montagem?</h2>
+        <p>Seu vídeo baixado fica na pasta de downloads.</p>
+        <button type="submit" value="cancelar" autofocus>Voltar</button>
+        <button type="submit" class="principal" value="nova">Começar</button>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

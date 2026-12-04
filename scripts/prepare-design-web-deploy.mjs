@@ -22,6 +22,7 @@ for(const entry of fs.readdirSync(path.join(root,'modelos/design-web'),{withFile
 }
 // Expose only the student files of each Produção Audiovisual workshop.
 const audiovisual={
+ 'filme-que-nao-existe':['index.html','oficina.css','oficina.js','media.js','media-extra.js','media','caca-palavras/index.html'],
  'aula-14':['index.html','mesa.html','sons.js','buffering.html','cena.mp4','AJUDA.html','COMECE-AQUI.txt','CREDITOS.txt','Aula14-Som.zip','trilhas','telas/voz-antes.jpg','telas/voz-depois.jpg'],
  'aula-16':['index.html','oficina.css','oficina.js','trecho-projecao.mp4','trecho-1080-compacto.mp4','trecho-web.mp4','trecho-720-compacto.mp4','trecho-poster.jpg','CREDITOS.txt'],
 };
